@@ -289,21 +289,6 @@ export const HeroSection = () => {
         </div>
       </div>
 
-      {/* Scroll indicator */}
-      <button
-        onClick={() =>
-          document.getElementById("about-preview")?.scrollIntoView({
-            behavior: reducedMotion ? "instant" : "smooth",
-          })
-        }
-        aria-label="Scroll to next section"
-        className="absolute bottom-5 left-1/2 -translate-x-1/2 z-20 hidden sm:flex flex-col items-center gap-1 text-white/80 hover:text-yellow-400 transition-colors"
-      >
-        <span className="text-[10px] uppercase tracking-[0.2em]">
-          Discover More
-        </span>
-        <ChevronDown size={22} className="motion-safe:animate-bounce" />
-      </button>
 
       {/* Brand colour bottom border */}
       <div className="absolute bottom-0 left-0 w-full h-1 bg-linear-to-r from-blue-700 via-blue-500 to-yellow-400" />
