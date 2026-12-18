@@ -1,4 +1,4 @@
-
+import PrimaryButton from "../UI/PrimaryButton"
 import React, { useState, useEffect, useRef } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 
@@ -516,77 +516,10 @@ const Navbar = () => {
                 CORRECTED DESKTOP CONTACT BUTTON
             ===================================== */}
 
-                        <Link
+                        <PrimaryButton
+                            text="Contact Us"
                             to="/contact"
-                            className="group relative isolate
-                z-10 shrink-0
-                visible opacity-100
-                overflow-hidden
-                inline-flex items-center
-                justify-center gap-2
-                min-w-[140px]
-                rounded-lg px-6 py-3.5
-                text-sm font-semibold text-white
-                whitespace-nowrap
-                bg-[#123453]
-                bg-linear-to-r
-                from-[#123453]
-                via-blue-800
-                to-blue-600
-                shadow-[0_4px_15px_rgba(18,52,83,0.25)]
-                hover:shadow-[0_8px_25px_rgba(37,99,235,0.45)]
-                hover:-translate-y-1
-                active:scale-95
-                transition-all duration-300
-                focus-visible:outline-2
-                focus-visible:outline-offset-4
-                focus-visible:outline-[#123453]
-                motion-reduce:transition-none
-                motion-reduce:transform-none"
-                        >
-                            {/* Sliding Background */}
-                            <span
-                                aria-hidden="true"
-                                className="absolute inset-0 -z-10
-                  bg-linear-to-r
-                  from-[#0b253c]
-                  to-[#123453]
-                  translate-y-full
-                  group-hover:translate-y-0
-                  transition-transform duration-500
-                  ease-out
-                  pointer-events-none"
-                            />
-
-                            {/* Moving Shine Effect */}
-                            <span
-                                aria-hidden="true"
-                                className="absolute top-0
-                  -left-full w-[60%] h-full
-                  bg-linear-to-r
-                  from-transparent
-                  via-white/40
-                  to-transparent
-                  -skew-x-25
-                  group-hover:left-[150%]
-                  transition-all duration-700
-                  ease-out
-                  pointer-events-none"
-                            />
-
-                            <span className="relative z-10 text-white">
-                                Contact Us
-                            </span>
-
-                            <ArrowUpRight
-                                size={18}
-                                className="relative z-10 shrink-0
-                  text-white
-                  transition-transform duration-300
-                  group-hover:translate-x-1
-                  group-hover:-translate-y-1"
-                            />
-                        </Link>
+                        />
                     </div>
 
                     {/* =====================================
