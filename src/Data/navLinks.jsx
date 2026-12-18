@@ -7,7 +7,7 @@ export const navLinks = [
     name: "About Us",
     path: "/about",
     children: [
-      { name: "Company Overview", path: "/company-overview" },
+      { name: "Company Profile", path: "/company-profile" },
       { name: "Vision & Mission", path: "/vision-mission" },
       { name: "Certification", path: "/certifications" },
     ],
