@@ -9,7 +9,7 @@ export const navLinks = [
     children: [
       { name: "Company Overview", path: "/company-overview" },
       { name: "Vision & Mission", path: "/vision-mission" },
-      { name: "Our Team", path: "/team" },
+      { name: "Certification", path: "/certifications" },
     ],
   },
   {

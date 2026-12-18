@@ -44,6 +44,19 @@ const AboutHero = () => {
                     ease: "power3.out",
                 })
 
+                    // Heading animation
+                    .from(
+                        ".about-title",
+                        {
+                            y: 20,
+                            opacity: 0,
+                            duration: 0.8,
+                            ease: "power3.out",
+                            clearProps: "transform,opacity",
+                        },
+                        "-=1.7"
+                    )
+
                     // Paragraph animation
                     .from(
                         ".about-description",
@@ -54,7 +67,7 @@ const AboutHero = () => {
                             ease: "power3.out",
                             clearProps: "transform,opacity",
                         },
-                        "-=1.5"
+                        "-=0.5"
                     )
 
                     // Breadcrumb animation
@@ -145,16 +158,16 @@ const AboutHero = () => {
             />
 
             {/* =====================================
-                LIGHTER GRADIENT OVERLAY
+                DARKER GRADIENT OVERLAY
             ===================================== */}
 
             <div
                 aria-hidden="true"
                 className="absolute inset-0 -z-10
                     bg-linear-to-r
-                    from-[#061827]/70
-                    via-[#123453]/35
-                    to-[#123453]/10"
+                    from-[#061827]/80
+                    via-[#123453]/55
+                    to-[#123453]/35"
             />
 
             {/* Additional mobile overlay */}
@@ -215,14 +228,19 @@ const AboutHero = () => {
                     px-5 sm:px-8
                     md:px-12 lg:px-16
                     2xl:px-24
-                    py-10 sm:py-12"
+                    py-8 sm:py-10 text-center"
             >
+
+                <h1 className="about-title text-3xl sm:text-4xl lg:text-5xl
+                    font-bold text-white tracking-tight drop-shadow-lg mb-4">
+                    About Us
+                </h1>
 
                 {/* Paragraph */}
 
                 <p
                     className="about-description
-                        max-w-2xl
+                        max-w-2xl mx-auto
                         text-sm sm:text-lg
                         md:text-xl lg:text-xl
                         font-bold
@@ -230,8 +248,8 @@ const AboutHero = () => {
                         leading-relaxed
                         drop-shadow-lg"
                 >
-                    Shaping the future of infrastructure <br/> through
-                    multidisciplinary engineering <br/>expertise,
+                    Shaping the future of infrastructure through
+                    multidisciplinary engineering expertise,
                     innovation and professional consultancy.
                 </p>
 
@@ -242,8 +260,8 @@ const AboutHero = () => {
                 <nav
                     aria-label="Breadcrumb"
                     className="about-breadcrumb
-                        flex flex-wrap items-center
-                        gap-3 mt-6 sm:mt-8
+                        flex flex-wrap items-center justify-center
+                        gap-3 mt-5 sm:mt-6
                         text-sm sm:text-base"
                 >
 
