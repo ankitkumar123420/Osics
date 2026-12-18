@@ -4,7 +4,7 @@ import Navbar from "../Components/Common/Navbar";
 const MainLayout = () => {
   return (
     <>
-      {/* <Navbar /> */}
+      <Navbar />
       <main>
         <Outlet />
       </main>
