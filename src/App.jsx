@@ -6,6 +6,8 @@ import Sectors from "./Pages/SectorDetails";
 import CompanyProfile from "./Pages/CompanyProfile";
 import SectorDetails from "./Pages/SectorDetails";
 import VisionMission from "./Pages/VisionMission";
+import Projects from "./Pages/Projects";
+import ProjectDetails from "./Pages/ProjectDetails";
  
 const App = () => {
   return (
@@ -19,6 +21,8 @@ const App = () => {
           <Route path="/sectors" element={<Sectors />} />
           <Route path="/sectors/:slug" element={<SectorDetails />} />
           <Route path="/vision-mission" element={<VisionMission/>} />
+          <Route path="/projects" element={<Projects/>} />
+          <Route path="/projects/:slug" element={<ProjectDetails/>} />
         </Route>
       </Routes>
     </BrowserRouter>
