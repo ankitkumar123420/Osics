@@ -6,9 +6,9 @@ import VisionMissionHero from "../Components/Abouts/Vision-mission/VisionMission
 const VisionMission = () => {
     return (
         <>
-            <VisionMissionContent/>
             <VisionMissionHero/>
-        </>
+            <VisionMissionContent/>
+         </>
     );
 };
 
