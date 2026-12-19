@@ -18,7 +18,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import PrimaryButton from "../UI/PrimaryButton";
 
 // Images
-import bridgeImage from "../../assets/About/bridgeimage.jpg";
+import bridgeImage from "../../assets/About/bridgeImage.jpg";
 import railwayImage from "../../assets/About/railwayimage.jpg";
 import engineersImage from "../../assets/About/engineerImage.jpg";
 import isoImage from "../../assets/About/iso-certificate.jpg";
