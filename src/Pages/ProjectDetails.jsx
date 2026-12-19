@@ -1,11 +1,11 @@
 import { useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
 import { ArrowLeft, MapPin, CircleCheck } from "lucide-react";
-import { projectsData } from "../Data/projectsData";
+import { ProjectsData } from "../Data/ProjectsData";
 
 export default function ProjectDetails() {
   const { slug } = useParams();
-  const project = projectsData.find((p) => p.slug === slug);
+  const project = ProjectsData.find((p) => p.slug === slug);
   useEffect(() => {
     window.scrollTo(0, 0);
     const previousTitle = document.title;

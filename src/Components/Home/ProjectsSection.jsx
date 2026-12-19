@@ -6,12 +6,12 @@ import { useGSAP } from '@gsap/react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import FeaturedProject from '../Projects/FeaturedProject';
 import ProjectPreview from '../Projects/ProjectPreview';
-import { projectsData } from '../../Data/projectsData';
+import { ProjectsData } from '../../Data/ProjectsData';
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 export default function ProjectsSection() {
   const sectionRef = useRef(null);
-  const [featured, ...others] = projectsData.filter(p => p.featured).slice(0, 3);
+  const [featured, ...others] = ProjectsData.filter(p => p.featured).slice(0, 3);
   useGSAP(() => {
     const mm = gsap.matchMedia();
     mm.add('(prefers-reduced-motion: no-preference)', () => {

@@ -3,7 +3,7 @@ import chhindwara from "../assets/Projects-images/water-projects.jpg";
 import jabalpur from "../assets/Projects-images/water-jabalpur.jpg";
 import indore from "../assets/Projects-images/tanki4-project.png";
 
-export const projectsData = [
+export const ProjectsData = [
   {
     id: 1,
     slug: "jal-jeevan-mission-chhindwara",
