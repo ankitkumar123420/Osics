@@ -1,28 +1,33 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import MainLayout from "./Layouts/MainLayout";
-import Home from "./Pages/Home";
-import About from "./Pages/About";
-import Sectors from "./Pages/SectorDetails";
-import CompanyProfile from "./Pages/CompanyProfile";
-import SectorDetails from "./Pages/SectorDetails";
-import VisionMission from "./Pages/VisionMission";
- 
-const App = () => {
-  return (
-    <BrowserRouter>
-      <Routes>
-        <Route element={<MainLayout />}>
-          
-          <Route path="/" element={<Home />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/company-profile" element={<CompanyProfile/>} />
-          <Route path="/sectors" element={<Sectors />} />
-          <Route path="/sectors/:slug" element={<SectorDetails />} />
-          <Route path="/vision-mission" element={<VisionMission/>} />
-        </Route>
-      </Routes>
-    </BrowserRouter>
-  );
-};
+  import { BrowserRouter, Routes, Route } from "react-router-dom";
+  import MainLayout from "./Layouts/MainLayout";
+  import Home from "./Pages/Home";
+  import About from "./Pages/About";
+  import Sectors from "./Pages/SectorDetails";
+  import CompanyProfile from "./Pages/CompanyProfile";
+  import SectorDetails from "./Pages/SectorDetails";
+  import VisionMission from "./Pages/VisionMission";
+  import Certification from "./Pages/Certification";
+  import Services from "./Pages/Services";
+  
+  const App = () => {
+    return (
+      <BrowserRouter>
+        <Routes>
+          <Route element={<MainLayout />}>
+            
+            <Route path="/" element={<Home />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/company-profile" element={<CompanyProfile/>} />
+            <Route path="/sectors" element={<Sectors />} />
+            <Route path="/sectors/:slug" element={<SectorDetails />} />
+            <Route path="/vision-mission" element={<VisionMission/>} />
+            <Route path="/certifications" element={<Certification/>} />
+            <Route path="/services" element={<Services/>} />
+            <Route path="/services/:serviceSlug" element={<Services />} />
+          </Route>
+        </Routes>
+      </BrowserRouter>
+    );
+  };
 
-export default App;
+  export default App;
