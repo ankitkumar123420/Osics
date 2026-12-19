@@ -116,19 +116,23 @@ const SectorDetails = () => {
           },
         });
 
-        // Expertise cards animation
-        gsap.from(".expertise-item", {
-          y: 20,
-          opacity: 0.5,
-          duration: 0.6,
-          stagger: 0.08,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: ".expertise-section",
-            start: "top 85%",
-            once: true,
+        // Expertise cards animation — keep every card fully visible
+        gsap.fromTo(
+          ".expertise-item",
+          { y: 15 },
+          {
+            y: 0,
+            duration: 0.6,
+            stagger: 0.05,
+            ease: "power3.out",
+            clearProps: "transform",
+            scrollTrigger: {
+              trigger: ".expertise-section",
+              start: "top 90%",
+              once: true,
+            },
           },
-        });
+        );
 
         // Sidebar animation
         gsap.from(".sidebar-reveal", {
@@ -267,13 +271,13 @@ const SectorDetails = () => {
           {/* Dark Overlay */}
           <div
             aria-hidden="true"
-            className="absolute inset-0 -z-10 bg-[#071b2d]/65"
+            className="absolute inset-0 -z-10 bg-black/45"
           />
 
           {/* Subtle Gradient Overlay */}
           <div
             aria-hidden="true"
-            className="absolute inset-0 -z-10 bg-linear-to-t from-[#071b2d]/40 to-transparent"
+            className="absolute inset-0 -z-10 bg-linear-to-t from-black/40 to-transparent"
           />
 
           {/* Hero Content */}
@@ -462,45 +466,6 @@ const SectorDetails = () => {
               </nav>
 
               {/* ================= SIDEBAR CONTACT ================= */}
-
-              <div className="sidebar-reveal relative overflow-hidden rounded-2xl border border-blue-100 bg-linear-to-br from-white to-blue-50 p-6 shadow-sm">
-                <DraftingCompass
-                  size={180}
-                  strokeWidth={0.5}
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -bottom-10 -right-10 text-blue-900/5"
-                />
-
-                <div className="relative">
-                  <div className="flex items-center gap-3">
-                    <span
-                      aria-hidden="true"
-                      className="h-[3px] w-8 rounded-full bg-linear-to-r from-blue-600 to-[#15334c]"
-                    />
-
-                    <span className="text-xs font-semibold uppercase tracking-widest text-blue-700">
-                      Work With Us
-                    </span>
-                  </div>
-
-                  <h2 className="mt-4 text-2xl font-bold leading-tight text-[#15334c]">
-                    Have a Project in Mind?
-                  </h2>
-
-                  <p className="mt-3 text-sm leading-7 text-slate-600">
-                    Connect with our engineering consultancy team to discuss
-                    your project requirements.
-                  </p>
-
-                  {/* Reusable Primary Button */}
-                  <PrimaryButton
-                    text="Contact Us"
-                    to="/contact"
-                    className="mt-6"
-                    fullWidth
-                  />
-                </div>
-              </div>
             </aside>
 
             {/* ================= RIGHT CONTENT ================= */}
@@ -592,43 +557,29 @@ const SectorDetails = () => {
                       key={service}
                       className="
         expertise-item group
-        relative flex min-h-[68px]
-        items-center gap-3
-        overflow-hidden rounded-xl
-        border border-blue-200
-        bg-linear-to-br from-blue-50 to-sky-100
-        px-4 py-4
-        shadow-sm
-        transition-all duration-300
-        hover:-translate-y-1
+        flex min-h-[60px] items-center gap-3
+        rounded-xl
+        border border-slate-300
+        bg-slate-100
+        p-3
+        hover:bg-blue-100
         hover:border-blue-400
-        hover:shadow-[0_6px_18px_rgba(37,99,235,0.18)]
+        hover:shadow-md
+        transition-[background-color,border-color,box-shadow] duration-300
         motion-reduce:transition-none
-        motion-reduce:transform-none
       "
                     >
-                      {/* Animated Hover Background */}
-                      <span
-                        aria-hidden="true"
-                        className="
-          pointer-events-none absolute inset-0
-          bg-linear-to-r from-blue-100 to-sky-200
-          opacity-0 transition-opacity duration-300
-          group-hover:opacity-100
-          motion-reduce:transition-none
-        "
-                      />
-
                       {/* Check Icon */}
                       <CircleCheck
-                        size={24}
-                        strokeWidth={2.3}
+                        size={22}
+                        strokeWidth={2}
                         aria-hidden="true"
                         className="
-          relative z-10 shrink-0 text-blue-700
-          transition-all duration-300
-          group-hover:scale-110
+          shrink-0
+          text-blue-600
           group-hover:text-cyan-700
+          group-hover:scale-110
+          transition-all duration-300
           motion-reduce:transform-none
           motion-reduce:transition-none
         "
@@ -637,11 +588,12 @@ const SectorDetails = () => {
                       {/* Expertise Text */}
                       <span
                         className="
-          relative z-10
-          text-sm font-semibold leading-relaxed
-          text-[#15334c] md:text-[15px]
+          text-sm font-semibold
+          leading-relaxed
+          text-[#15334c]
+          md:text-[15px]
+          group-hover:text-blue-900
           transition-colors duration-300
-          group-hover:text-blue-800
         "
                       >
                         {service}
@@ -756,11 +708,14 @@ const SectorDetails = () => {
                 />
 
                 <p className="text-xs font-semibold uppercase tracking-[0.2em] text-blue-700">
-                  Partner With OSICS
+                  Work With us
                 </p>
               </div>
 
               {/* Contact Heading */}
+              <h2 className="mt-4 text-2xl md:text-3xl font-bold leading-tight text-[#15334c]">
+                Have a Project in Mind?
+              </h2>
               <h2
                 id="contact-heading"
                 className="text-2xl font-bold text-[#15334c] md:text-3xl lg:text-4xl"
@@ -775,7 +730,7 @@ const SectorDetails = () => {
             </div>
 
             {/* Reusable Primary Button */}
-            <PrimaryButton text="Get In Touch" to="/contact" />
+            <PrimaryButton text="Contact Us" to="/contact" />
           </div>
         </section>
       </div>

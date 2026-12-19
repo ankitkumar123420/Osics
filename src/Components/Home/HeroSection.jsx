@@ -1,6 +1,6 @@
 import React, { useRef, useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, Pause, Play } from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
@@ -48,7 +48,7 @@ export const HeroSection = () => {
   const videoRef = useRef(null);
 
   const [current, setCurrent] = useState(0);
-  const [paused, setPaused] = useState(false);
+  const [interacting, setInteracting] = useState(false);
   const [videoReady, setVideoReady] = useState(false);
   const [loadVideo, setLoadVideo] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
@@ -60,7 +60,7 @@ export const HeroSection = () => {
   const slide = slides[current];
 
   const isPaused =
-    paused || reducedMotion || !pageVisible || !preferencesReady;
+    interacting || reducedMotion || !pageVisible || !preferencesReady;
 
   // Detect motion preferences and page visibility
   useEffect(() => {
@@ -97,47 +97,9 @@ export const HeroSection = () => {
     };
   }, []);
 
-  // Defer video loading until initial page loading finishes
+  // Enable video on all screen sizes, respecting reduced motion.
   useEffect(() => {
-    if (!preferencesReady || reducedMotion) return;
-
-    const desktop = window.matchMedia(
-      "(min-width: 768px)"
-    ).matches;
-
-    const connection = navigator.connection;
-
-    // Avoid heavy video on mobile and slow networks
-    if (
-      !desktop ||
-      connection?.saveData ||
-      ["slow-2g", "2g", "3g"].includes(
-        connection?.effectiveType
-      )
-    ) {
-      return;
-    }
-
-    let timer;
-
-    const scheduleVideo = () => {
-      timer = window.setTimeout(() => {
-        setLoadVideo(true);
-      }, 1500);
-    };
-
-    if (document.readyState === "complete") {
-      scheduleVideo();
-    } else {
-      window.addEventListener("load", scheduleVideo, {
-        once: true,
-      });
-    }
-
-    return () => {
-      clearTimeout(timer);
-      window.removeEventListener("load", scheduleVideo);
-    };
+    setLoadVideo(preferencesReady && !reducedMotion);
   }, [preferencesReady, reducedMotion]);
 
   // Load upcoming slide before it becomes visible
@@ -172,20 +134,33 @@ export const HeroSection = () => {
     return () => clearTimeout(timer);
   }, [current, isPaused]);
 
-  // Video playback management
+  // Retry playback when the video becomes ready or the user interacts.
   useEffect(() => {
     const video = videoRef.current;
-
     if (!video) return;
-
-    if (current === 0 && !isPaused && loadVideo) {
-      video.play().catch(() => {
-        setVideoReady(false);
-      });
-    } else {
+    if (current !== 0 || reducedMotion || !pageVisible || !loadVideo) {
       video.pause();
+      return;
     }
-  }, [current, isPaused, loadVideo]);
+    let active = true;
+    const attempt = () => {
+      video.muted = true;
+      video.defaultMuted = true;
+      video.play().catch(() => {
+        if (active && video.paused) setVideoReady(false);
+      });
+    };
+    attempt();
+    video.addEventListener("canplay", attempt);
+    window.addEventListener("pointerdown", attempt);
+    window.addEventListener("keydown", attempt);
+    return () => {
+      active = false;
+      video.removeEventListener("canplay", attempt);
+      window.removeEventListener("pointerdown", attempt);
+      window.removeEventListener("keydown", attempt);
+    };
+  }, [current, reducedMotion, pageVisible, loadVideo]);
 
   // Animate subsequent slides only.
   // Initial heading remains visible for faster rendering.
@@ -216,6 +191,7 @@ export const HeroSection = () => {
   );
 
   const goTo = (index) => {
+    index = (index + slides.length) % slides.length;
     setLoadedSlides((prev) =>
       prev.includes(index) ? prev : [...prev, index]
     );
@@ -226,6 +202,10 @@ export const HeroSection = () => {
   return (
     <section
       ref={heroRef}
+      onFocusCapture={() => setInteracting(true)}
+      onBlurCapture={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setInteracting(false);
+      }}
       aria-labelledby="home-hero-heading"
       className="relative flex min-h-[85svh] w-full items-end overflow-hidden bg-[#07111f]"
     >
@@ -262,7 +242,7 @@ export const HeroSection = () => {
                 style={{ animationPlayState: isPaused ? "paused" : "running" }}
               />
 
-              {/* Deferred desktop video */}
+              {/* Responsive background video */}
               {index === 0 &&
                 loadVideo &&
                 !reducedMotion && (
@@ -270,13 +250,17 @@ export const HeroSection = () => {
                     ref={videoRef}
                     src={heroVideo}
                     muted
+                    autoPlay={current === 0 && pageVisible}
                     loop
                     playsInline
-                    preload="none"
+                    preload="auto"
+                    poster={heroImage}
                     tabIndex={-1}
                     disablePictureInPicture
                     onPlaying={() => setVideoReady(true)}
                     onError={() => setVideoReady(false)}
+                    onWaiting={() => setVideoReady(false)}
+                    onPause={() => setVideoReady(false)}
                     className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${
                       videoReady
                         ? "opacity-100"
@@ -314,9 +298,9 @@ export const HeroSection = () => {
       />
 
       {/* Main hero content */}
-      <div className="relative z-10 mx-auto flex w-full max-w-[1600px] flex-col gap-10 px-6 pb-28 pt-24 sm:px-10 md:pb-24 lg:flex-row lg:items-end lg:justify-between lg:px-16">
+      <div className="relative z-10 mx-auto flex w-full max-w-[1600px] flex-col gap-8 px-14 pb-16 pt-24 sm:px-20 sm:pb-20 md:px-24 lg:px-28 xl:flex-row xl:items-end xl:justify-between 2xl:px-32">
 
-        <div className="relative max-w-2xl">
+        <div className="relative min-w-0 max-w-2xl">
 
           {/* Decorative corner borders */}
           <span
@@ -353,11 +337,11 @@ export const HeroSection = () => {
           </h1>
 
           {/* Animated marketing heading */}
-          <div className="hero-animated mt-3 text-3xl font-semibold leading-[1.2] tracking-tight text-white sm:text-4xl lg:text-[44px]">
+          <div className="hero-animated mt-3 text-2xl font-semibold leading-[1.2] tracking-tight text-white sm:text-4xl lg:text-[44px]">
 
             {slide.line1}
 
-            <span className="mt-1 block text-sky-300 sm:text-[42px] lg:text-[48px]">
+            <span className="mt-1 block text-[28px] text-sky-300 sm:text-[42px] lg:text-[48px]">
               {slide.line2}
             </span>
 
@@ -398,7 +382,7 @@ export const HeroSection = () => {
         </div>
 
         {/* Company statistics */}
-        <dl className="hidden items-stretch overflow-hidden rounded-lg border border-white/20 bg-slate-950/50 md:flex lg:mb-2">
+        <dl className="hidden items-stretch overflow-hidden rounded-lg border border-white/20 bg-slate-950/50 md:flex md:self-start xl:mb-2 xl:shrink-0 xl:self-end">
 
           {stats.map((item) => (
             <div
@@ -418,82 +402,32 @@ export const HeroSection = () => {
         </dl>
       </div>
 
-      {/* Accessible slider controls */}
-      <div className="absolute bottom-5 left-6 z-20 flex items-center gap-3 sm:left-10 lg:left-16">
-
-        <span
-          aria-hidden="true"
-          className="text-sm font-semibold tabular-nums text-white/90"
+      {/* Manual slide navigation */}
+      <div
+        role="group"
+        aria-label="Hero slideshow controls"
+        className="pointer-events-none absolute inset-x-0 top-1/2 z-20 flex -translate-y-1/2 items-center justify-between px-1 sm:px-3 md:px-5 lg:px-6"
+      >
+        <button
+          type="button"
+          onClick={() => goTo((current - 1 + slides.length) % slides.length)}
+          aria-label="Previous slide"
+          className="pointer-events-auto group flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full text-white focus-visible:outline-2 focus-visible:outline-white sm:h-12 sm:w-12 lg:h-14 lg:w-14"
         >
-          {String(current + 1).padStart(2, "0")}
-
-          <span className="text-white/50">
-            {" / "}
-            {String(slides.length).padStart(2, "0")}
+          <span className="flex h-8 w-8 items-center justify-center rounded-full border border-white/30 bg-black/30 backdrop-blur-sm transition-colors duration-300 group-hover:border-sky-400 group-hover:bg-blue-600 sm:h-11 sm:w-11 lg:h-14 lg:w-14 motion-reduce:transition-none">
+            <ChevronLeft aria-hidden="true" className="h-5 w-5 sm:h-6 sm:w-6 lg:h-7 lg:w-7" />
           </span>
-        </span>
-
-        <div
-          role="group"
-          aria-label="Hero slideshow controls"
-          className="flex items-center gap-2"
+        </button>
+        <button
+          type="button"
+          onClick={() => goTo((current + 1) % slides.length)}
+          aria-label="Next slide"
+          className="pointer-events-auto group flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full text-white focus-visible:outline-2 focus-visible:outline-white sm:h-12 sm:w-12 lg:h-14 lg:w-14"
         >
-
-          {slides.map((item, index) => (
-            <button
-              key={index}
-              type="button"
-              onClick={() => goTo(index)}
-              aria-label={`Show slide: ${item.tag}`}
-              aria-current={
-                current === index ? "true" : undefined
-              }
-              className="flex h-11 w-10 cursor-pointer items-center focus-visible:outline-2 focus-visible:outline-white sm:w-14"
-            >
-
-              <span className="relative h-1 w-full overflow-hidden rounded-full bg-white/30">
-
-                {index === current && (
-                  <span
-                    key={`${current}-${isPaused}`}
-                    className="absolute inset-y-0 left-0 rounded-full bg-yellow-400"
-                    style={{
-                      width: isPaused ? "100%" : "0%",
-                      animation: isPaused
-                        ? "none"
-                        : `heroProgress ${SLIDE_DURATION}ms linear forwards`,
-                    }}
-                  />
-                )}
-
-                {index < current && (
-                  <span className="absolute inset-0 bg-yellow-400/70" />
-                )}
-
-              </span>
-            </button>
-          ))}
-
-        </div>
-
-        {/* Pause/play control */}
-        {!reducedMotion && (
-          <button
-            type="button"
-            onClick={() => setPaused((prev) => !prev)}
-            aria-label={
-              paused ? "Play slideshow" : "Pause slideshow"
-            }
-            className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full text-white transition-colors hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-white"
-          >
-            {paused ? (
-              <Play size={17} aria-hidden="true" />
-            ) : (
-              <Pause size={17} aria-hidden="true" />
-            )}
-          </button>
-        )}
-
+          <span className="flex h-8 w-8 items-center justify-center rounded-full border border-white/30 bg-black/30 backdrop-blur-sm transition-colors duration-300 group-hover:border-sky-400 group-hover:bg-blue-600 sm:h-11 sm:w-11 lg:h-14 lg:w-14 motion-reduce:transition-none">
+            <ChevronRight aria-hidden="true" className="h-5 w-5 sm:h-6 sm:w-6 lg:h-7 lg:w-7" />
+          </span>
+        </button>
       </div>
 
       {/* Brand colour border */}
@@ -513,10 +447,6 @@ export const HeroSection = () => {
           }
           @media (prefers-reduced-motion: reduce) {
             .hero-cinematic-zoom { animation: none; }
-          }
-          @keyframes heroProgress {
-            from { width: 0%; }
-            to { width: 100%; }
           }
         `}
       </style>
