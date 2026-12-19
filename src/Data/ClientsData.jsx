@@ -9,7 +9,7 @@ import client8 from "../assets/clients-images/client8.jpg";
 import client9 from "../assets/clients-images/client9.jpg";
 import client10 from "../assets/clients-images/client10.png";
 
-export const clientsData = [
+export const ClientsData = [
   { id: 1, name: "Client 1", logo: client1 },
   { id: 2, name: "Client 2", logo: client2 },
   { id: 3, name: "Client 3", logo: client3 },

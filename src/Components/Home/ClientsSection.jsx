@@ -6,7 +6,7 @@ import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-import { clientsData } from "../../Data/clientsData";
+import { ClientsData } from "../../Data/ClientsData";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -220,7 +220,7 @@ const ClientsSection = () => {
                 `}
               >
 
-                {clientsData.map((client) => (
+                {ClientsData.map((client) => (
                   <li
                     key={client.id}
                     className="
