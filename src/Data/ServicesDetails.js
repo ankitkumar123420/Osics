@@ -73,7 +73,7 @@ export const serviceDetails = {
     },
 
     "detailed-design": {
-        image: getImage("detailgit-design"),
+        image: getImage("detail-design"),
         alt: "Civil engineers reviewing detailed infrastructure design drawings",
         description:
             "Our detailed engineering design services focus on developing technically sound, efficient and practical infrastructure solutions with consideration for safety, functionality, durability and project requirements.",
