@@ -6,6 +6,8 @@
   import CompanyProfile from "./Pages/CompanyProfile";
   import SectorDetails from "./Pages/SectorDetails";
   import VisionMission from "./Pages/VisionMission";
+import Projects from "./Pages/Projects";
+import ProjectDetails from "./Pages/ProjectDetails";
   import Certification from "./Pages/Certification";
   import Services from "./Pages/Services";
   
@@ -21,6 +23,8 @@
             <Route path="/sectors" element={<Sectors />} />
             <Route path="/sectors/:slug" element={<SectorDetails />} />
             <Route path="/vision-mission" element={<VisionMission/>} />
+          <Route path="/projects" element={<Projects/>} />
+          <Route path="/projects/:slug" element={<ProjectDetails/>} />
             <Route path="/certifications" element={<Certification/>} />
             <Route path="/services" element={<Services/>} />
             <Route path="/services/:serviceSlug" element={<Services />} />
