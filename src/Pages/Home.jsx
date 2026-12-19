@@ -1,6 +1,7 @@
 import Navbar from "../Components/Common/Navbar";
 import AboutSection from "../Components/Home/AboutSection";
 import HeroSection from "../Components/Home/HeroSection";
+import SectorsSection from "../Components/Home/SectorSection";
 
 const Home = () => {
   return (
@@ -8,6 +9,7 @@ const Home = () => {
        
       <HeroSection/>
       <AboutSection/>
+      <SectorsSection/>
     </div>
   );
 };

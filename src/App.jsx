@@ -2,7 +2,9 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import MainLayout from "./Layouts/MainLayout";
 import Home from "./Pages/Home";
 import About from "./Pages/About";
+import Sectors from "./Pages/SectorDetails";
 import CompanyProfile from "./Pages/CompanyProfile";
+import SectorDetails from "./Pages/SectorDetails";
 
 const App = () => {
   return (
@@ -13,6 +15,8 @@ const App = () => {
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
           <Route path="/company-profile" element={<CompanyProfile/>} />
+          <Route path="/sectors" element={<Sectors />} />
+          <Route path="/sectors/:slug" element={<SectorDetails />} />
         </Route>
       </Routes>
     </BrowserRouter>
