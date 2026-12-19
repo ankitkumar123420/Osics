@@ -6,7 +6,7 @@ import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 
 import heroVideo from "../../assets/home-videos/osics-home.mp4";
-import heroImage from "../../assets/home-images/checking-reinforcement.jpg";
+import heroImage from "../../assets/home-images/home2-page.png";
 import slide2 from "../../assets/home-images/drawing-reviewing-bg.jpg";
 
 gsap.registerPlugin(useGSAP);
