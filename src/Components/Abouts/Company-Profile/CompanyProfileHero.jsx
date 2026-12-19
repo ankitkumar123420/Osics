@@ -183,9 +183,9 @@ const CompanyProfileHero = () => {
                 aria-hidden="true"
                 className="absolute inset-0 -z-10
                     bg-linear-to-r
-                    from-[#061827]/85
-                    via-[#123453]/65
-                    to-[#061827]/55"
+                    from-[#061827]/65
+                    via-[#123453]/40
+                    to-[#061827]/30"
             />
 
             {/* Additional vertical overlay */}

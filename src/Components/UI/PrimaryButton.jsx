@@ -16,7 +16,7 @@ const PrimaryButton = ({
         group/btn relative isolate
         z-10 shrink-0 overflow-hidden
         inline-flex items-center justify-center gap-2
-        rounded-lg px-6 py-3.5
+        rounded-lg px-3 py-2.5
         text-sm font-semibold text-white
         whitespace-nowrap cursor-pointer
         bg-[#123453]

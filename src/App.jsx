@@ -5,7 +5,8 @@ import About from "./Pages/About";
 import Sectors from "./Pages/SectorDetails";
 import CompanyProfile from "./Pages/CompanyProfile";
 import SectorDetails from "./Pages/SectorDetails";
-
+import VisionMission from "./Pages/VisionMission";
+ 
 const App = () => {
   return (
     <BrowserRouter>
@@ -17,6 +18,7 @@ const App = () => {
           <Route path="/company-profile" element={<CompanyProfile/>} />
           <Route path="/sectors" element={<Sectors />} />
           <Route path="/sectors/:slug" element={<SectorDetails />} />
+          <Route path="/vision-mission" element={<VisionMission/>} />
         </Route>
       </Routes>
     </BrowserRouter>
