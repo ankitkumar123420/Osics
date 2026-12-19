@@ -13,19 +13,85 @@ export const navLinks = [
     ],
   },
   {
-    name: "Services",
-    path: "/services",
+  name: "Services",
+  path: "/services",
+  children: [
+    {
+      name: "Planning and Feasibility Studies",
+      path: "/services/planning-feasibility-studies",
+    },
+    {
+      name: "Environmental and Social Impact Studies",
+      path: "/services/environmental-social-impact-studies",
+    },
+    {
+      name: "Detailed Design",
+      path: "/services/detailed-design",
+    },
+    {
+      name: "Traffic and Transportation Studies",
+      path: "/services/traffic-transportation-studies",
+    },
+    {
+      name: "Investigation Including Geotechnical",
+      path: "/services/geotechnical-investigation",
+    },
+    {
+      name: "Detailed Project Preparation",
+      path: "/services/detailed-project-preparation",
+    },
+    {
+      name: "Techno-Economic / Financial Analysis",
+      path: "/services/techno-economic-financial-analysis",
+    },
+    {
+      name: "Construction Supervision",
+      path: "/services/construction-supervision",
+    },
+    {
+      name: "Project Management",
+      path: "/services/project-management",
+    },
+    {
+      name: "Operation & Maintenance",
+      path: "/services/operation-maintenance",
+    },
+    {
+      name: "Financial Viability Analysis for PPP Projects",
+      path: "/services/ppp-financial-viability-analysis",
+    },
+    {
+      name: "Third Party Inspection (TPI) & Quality Surveillance",
+      path: "/services/third-party-inspection",
+    },
+    {
+      name: "Claims Management",
+      path: "/services/claims-management",
+    },
+    {
+      name: "Bid Process Management",
+      path: "/services/bid-process-management",
+    },
+  ],
+},
+  {
+    name: "Sectors",
+    path: "/sectors",
     children: [
-      { name: "Highways", path: "/services/highways" },
-      { name: "Bridges", path: "/services/bridges" },
-      { name: "Tunnels", path: "/services/tunnels" },
-      { name: "Railways", path: "/services/railways" },
-      { name: "Airports", path: "/services/airports" },
+      { name: "Highways", path: "/sectors/highways" },
+      { name: "Bridges", path: "/sectors/bridges" },
+      { name: "Tunnels", path: "/sectors/tunnels" },
+      { name: "Railways", path: "/sectors/railways" },
+      { name: "Airports", path: "/sectors/airports" },
     ],
   },
   {
     name: "Projects",
     path: "/projects",
+  },
+  {
+    name: "Awards",
+    path: "/awards",
   },
   {
     name: "Careers",

@@ -13,7 +13,7 @@ import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 import companyImage from "../../../assets/About/CompanyProfile/CompanyImage.png";
-import teamImage from "../../../assets/About/CompanyProfile/CompanyImage.png";
+import teamImage from "../../../assets/About/CompanyProfile/TeamImage.jpg";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 

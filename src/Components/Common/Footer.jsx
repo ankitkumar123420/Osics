@@ -41,12 +41,12 @@ const Footer = () => {
     // SERVICES
     // ==========================================
 
-    const services = [
-        { name: "Highways", path: "/services/highways" },
-        { name: "Bridges", path: "/services/bridges" },
-        { name: "Tunnels", path: "/services/tunnels" },
-        { name: "Railways", path: "/services/railways" },
-        { name: "Airports", path: "/services/airports" },
+    const sectors = [
+        { name: "Highways", path: "/sectors/highways" },
+        { name: "Tunnels", path: "/sectors/tunnels" },
+        { name: "Bridges", path: "/sectors/bridges" },
+        { name: "Railways", path: "/sectors/railways" },
+        { name: "Airports", path: "/sectors/airports" },
     ];
 
     // ==========================================
@@ -448,20 +448,20 @@ const Footer = () => {
                     <div className="footer-column min-w-0">
 
                         <FooterHeading>
-                            Our Services
+                            Our Sectors
                         </FooterHeading>
 
-                        <nav aria-label="Footer services links">
+                        <nav aria-label="Footer sectors links">
 
                             <ul className="space-y-1">
 
-                                {services.map((service) => (
+                                {sectors.map((sectors) => (
 
-                                    <li key={service.path}>
+                                    <li key={sectors.path}>
 
                                         <FooterLink
-                                            name={service.name}
-                                            path={service.path}
+                                            name={sectors.name}
+                                            path={sectors.path}
                                         />
 
                                     </li>

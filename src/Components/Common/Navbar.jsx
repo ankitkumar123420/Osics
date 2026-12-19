@@ -428,9 +428,13 @@ const Navbar = () => {
                                 {item.children?.length > 0 && (
                                     <div
                                         inert={desktopDropdown !== item.name}
-                                        className="absolute top-full left-0
-                      z-50 min-w-64
-                      overflow-hidden
+                                        style={item.name === "Services" ? {
+                                            gridTemplateRows: `repeat(${Math.ceil(item.children.length / 2)}, max-content)`,
+                                        } : undefined}
+                                        className={`absolute top-full z-50
+                      ${item.name === "Services"
+                          ? "left-1/2 -translate-x-1/2 grid grid-flow-col grid-cols-2 w-[640px] max-w-[calc(100vw-2rem)] max-h-[calc(100dvh-110px)] overflow-y-auto overscroll-contain"
+                          : "left-0 min-w-64 overflow-hidden"}
                       rounded-b-xl rounded-tr-xl
                       border border-white/70
                       border-t-[3px] border-t-blue-600
@@ -446,7 +450,7 @@ const Navbar = () => {
                       group-data-[open=true]:visible
                       transition-opacity duration-300
                       ease-out
-                      motion-reduce:transition-none"
+                      motion-reduce:transition-none`}
                                     >
                                         {item.children.map((child, index) => (
                                             <Link
@@ -456,10 +460,11 @@ const Navbar = () => {
                                                 style={{
                                                     transitionDelay: `${index * 35}ms`,
                                                 }}
-                                                className="group/sub relative
+                                                className={`group/sub relative min-w-0
+                          ${item.name === "Services" && index >= Math.ceil(item.children.length / 2) ? "border-l border-blue-900/10" : ""}
                           flex items-center
                           justify-between gap-4
-                          px-5 py-4
+                          ${item.name === "Services" ? "px-4 py-3" : "px-5 py-4"}
                           text-sm font-medium text-black
                           border-b border-blue-900/5
                           last:border-b-0
@@ -469,7 +474,7 @@ const Navbar = () => {
                           hover:bg-blue-200/50
                           focus-visible:bg-blue-200/50
                           transition-all duration-300
-                          motion-reduce:transition-none"
+                          motion-reduce:transition-none`}
                                             >
                                                 {/* Animated Left Border */}
                                                 <span
