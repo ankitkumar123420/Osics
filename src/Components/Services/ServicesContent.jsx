@@ -375,31 +375,9 @@ const ServicesContent = () => {
                                     }`}
                             >
 
-                                {/* Category Label */}
-
-                                <div
-                                    className="service-content-item
-                                        flex items-center gap-2
-                                        text-xs sm:text-sm
-                                        font-semibold uppercase
-                                        tracking-wider
-                                        text-blue-600"
-                                >
-
-                                    <span
-                                        aria-hidden="true"
-                                        className="h-[2px]
-                                            w-8 rounded-full
-                                            bg-blue-600"
-                                    />
-
-                                    Our Expertise
-
-                                </div>
-
                                 {/* Service Heading */}
 
-                                <h2
+                                <h3
                                     id={`${service.slug}-title`}
                                     className="service-content-item
                                         mt-3 text-2xl
@@ -410,43 +388,25 @@ const ServicesContent = () => {
                                         tracking-tight
                                         text-[#123453]"
                                 >
-                                    {service.title}
-                                </h2>
-
-                                {/* Description */}
-
-                                <p
-                                    className="service-content-item
-                                        mt-4 text-sm sm:text-base
-                                        lg:text-[16px]
-                                        leading-relaxed
-                                        text-slate-600"
-                                >
-                                    {details?.description ||
-                                        service.description}
-                                </p>
-
-                                {/* Key Capabilities */}
-
-                                <h3
-                                    className="service-content-item
-                                        mt-6 text-base
-                                        sm:text-lg font-bold
-                                        text-[#123453]"
-                                >
-                                    Key Capabilities
+                                    {details?.title ?? service.title}
                                 </h3>
 
+                                {/* Official service description (optional) */}
+                                {details?.description && (
+                                    <p className="service-content-item mt-4 text-sm sm:text-base leading-relaxed text-slate-600 break-words">
+                                        {details.description}
+                                    </p>
+                                )}
+
+                                {/* Official service bullet points */}
                                 <ul
                                     className="mt-3 grid
                                         grid-cols-1
-                                        sm:grid-cols-2
-                                        lg:grid-cols-1
-                                        xl:grid-cols-2
+                                        sm:grid-cols-1
                                         gap-2.5"
                                 >
 
-                                    {details?.capabilities.map(
+                                    {details?.capabilities?.map(
                                         (capability) => (
 
                                             <li
@@ -480,8 +440,8 @@ const ServicesContent = () => {
                                                 />
 
                                                 <span
-                                                    className="text-xs
-                                                        sm:text-sm
+                                                    className="text-sm
+                                                        sm:text-base
                                                         font-medium
                                                         leading-relaxed
                                                         text-slate-700"
