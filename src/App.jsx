@@ -11,6 +11,7 @@ import ProjectDetails from "./Pages/ProjectDetails";
   import Certification from "./Pages/Certification";
   import Services from "./Pages/Services";
 import Awards from "./Pages/Awards";
+import Careers from "./Pages/Careers";
   
   const App = () => {
     return (
@@ -30,6 +31,7 @@ import Awards from "./Pages/Awards";
             <Route path="/services" element={<Services/>} />
             <Route path="/services/:serviceSlug" element={<Services />} />
             <Route path="/awards" element={<Awards/>} />
+            <Route path="/careers" element={<Careers/>} />
           </Route>
         </Routes>
       </BrowserRouter>
