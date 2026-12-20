@@ -31,6 +31,19 @@ const Navbar = () => {
 
     const location = useLocation();
 
+    // Match hash navigation separately from the Home route.
+    const isNavActive = (path, isActive) => {
+        if (path === "/") {
+            return location.pathname === "/" && !location.hash;
+        }
+
+        if (path.includes("#")) {
+            return location.pathname + location.hash === path;
+        }
+
+        return isActive;
+    };
+
     // Close mobile navigation
     const closeMobileMenu = () => {
         setMobileOpen(false);
@@ -318,12 +331,10 @@ const Navbar = () => {
                         <img
                             src={logo}
                             alt="OSICS"
-                            className="w-36 sm:w-44 lg:w-48 2xl:w-56
-                max-w-full max-h-16
+                            className="w-36 sm:w-44 lg:w-50 2xl:w-58
+                max-w-full max-h-20
                 object-contain
-                transition-transform duration-500
-                hover:scale-105
-                motion-reduce:transform-none"
+                "
                         />
                     </Link>
 
@@ -412,7 +423,7 @@ const Navbar = () => {
                           group-data-[open=true]:w-[85%]
                           group-data-[open=true]:shadow-[0_0_12px_rgba(37,99,235,0.6)]
                           motion-reduce:transition-none
-                          ${isActive
+                          ${isNavActive(item.path, isActive)
                                                         ? "w-[85%]"
                                                         : "w-0"
                                                     }`}
@@ -628,7 +639,7 @@ const Navbar = () => {
                           text-black font-semibold
                           transition-transform duration-300
                           hover:translate-x-2
-                          ${isActive
+                          ${isNavActive(item.path, isActive)
                                                     ? "font-bold"
                                                     : ""
                                                 }`

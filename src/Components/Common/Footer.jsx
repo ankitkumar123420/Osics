@@ -5,7 +5,6 @@ import {
     ArrowUp,
     ChevronRight,
     MapPin,
-    Building2,
     Mail,
     Phone,
 } from "lucide-react";
@@ -29,24 +28,11 @@ const Footer = () => {
     // ==========================================
 
     const quickLinks = [
-        { name: "Home", path: "/" },
         { name: "About Us", path: "/about" },
-        { name: "Company Profile", path: "/company-profile" },
+        { name: "Our Services", path: "/services" },
+        { name: "Our Sectors", path: "/#sectors" },
         { name: "Our Projects", path: "/projects" },
         { name: "Careers", path: "/careers" },
-        { name: "Contact Us", path: "/contact" },
-    ];
-
-    // ==========================================
-    // SERVICES
-    // ==========================================
-
-    const sectors = [
-        { name: "Highways", path: "/sectors/highways" },
-        { name: "Tunnels", path: "/sectors/tunnels" },
-        { name: "Bridges", path: "/sectors/bridges" },
-        { name: "Railways", path: "/sectors/railways" },
-        { name: "Airports", path: "/sectors/airports" },
     ];
 
     // ==========================================
@@ -55,13 +41,6 @@ const Footer = () => {
 
     // Add official profile URLs when supplied; unavailable profiles remain non-clickable but retain hover styling.
     const socialLinks = [
-        {
-            name: "Facebook", url: null, icon: () => (
-                <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <path d="M14 22v-9h3l.5-4H14V7c0-1 .3-2 2-2h2V1.5A20 20 0 0 0 15 1c-3 0-5 2-5 5v3H7v4h3v9z" />
-                </svg>
-            )
-        },
         {
             name: "Instagram", url: "https://www.instagram.com/osics_pvt_ltd/", icon: () => (
                 <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
@@ -188,16 +167,16 @@ const Footer = () => {
     // ==========================================
 
     const FooterHeading = ({ children }) => (
-        <div className="mb-6">
+        <div className="mb-3">
 
-            <h3 className="text-base sm:text-xl
+            <h3 className="text-base sm:text-lg
                 font-semibold tracking-wide text-white">
 
                 {children}
 
             </h3>
 
-            <div className="mt-3 h-[2px] w-12
+            <div className="mt-2 h-[2px] w-12
                 rounded-full bg-linear-to-r
                 from-blue-500 to-cyan-400"
             />
@@ -214,8 +193,8 @@ const Footer = () => {
         <Link
             to={path}
             className="group relative flex items-center
-                gap-1.5 sm:gap-2 w-fit max-w-full py-1.5
-                text-[13px] sm:text-[15px]
+                gap-1.5 sm:gap-2 w-fit max-w-full py-1
+                text-[13px] sm:text-[14px]
                 text-slate-300
                 hover:text-cyan-300
                 focus-visible:text-cyan-300
@@ -328,18 +307,18 @@ const Footer = () => {
 
             <div className="max-w-[1440px] mx-auto
                 px-5 sm:px-8 lg:px-16 2xl:px-24
-                pt-12 sm:pt-16 lg:pt-20
-                pb-7 sm:pb-8">
+                pt-7 sm:pt-8 lg:pt-9
+                pb-5 sm:pb-6">
 
-                <div className="grid grid-cols-2
-                    xl:grid-cols-[minmax(0,1.05fr)_minmax(0,0.75fr)_minmax(0,0.75fr)_minmax(350px,1.45fr)]
-                    gap-x-5 gap-y-8 sm:gap-x-10 sm:gap-y-10 xl:gap-x-8">
+                <div className="grid grid-cols-1 sm:grid-cols-2
+                    lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.8fr)_minmax(0,1.2fr)]
+                    gap-x-6 gap-y-6 lg:gap-x-12">
 
                     {/* =============================
                         COLUMN 1 - COMPANY
                     ============================= */}
 
-                    <div className="footer-column min-w-0 col-span-2 xl:col-span-1">
+                    <div className="footer-column min-w-0 sm:col-span-2 lg:col-span-1">
 
                         <Link
                             to="/"
@@ -347,7 +326,7 @@ const Footer = () => {
                             className="group inline-flex
                                 items-center justify-center
                                 bg-white rounded-xl
-                                px-5 py-3
+                                px-3 py-2
                                 shadow-lg
                                 hover:shadow-[0_0_30px_rgba(56,189,248,0.2)]
                                 transition-shadow duration-500"
@@ -357,7 +336,7 @@ const Footer = () => {
                                 src={logo}
                                 alt="OSICS Logo"
                                 loading="lazy"
-                                className="w-[145px] sm:w-[165px]
+                                className="w-[125px] sm:w-[145px]
                                     h-auto object-contain
                                     group-hover:scale-105
                                     transition-transform duration-500
@@ -366,45 +345,29 @@ const Footer = () => {
 
                         </Link>
 
-                        <p className="mt-5 text-sm
-                            leading-[1.9] text-slate-300
+                        <p className="mt-3 text-sm
+                            leading-relaxed text-slate-300
                             max-w-sm">
 
-                            Open Solutions Infrastructure
-                            Consultancy Services Pvt. Ltd.
-                            delivers multidisciplinary engineering
-                            consultancy solutions for sustainable
-                            and reliable infrastructure development.
+                            Multidisciplinary engineering consultancy for
+                            sustainable and reliable infrastructure development.
 
                         </p>
 
-                        {/* Company tagline */}
-
-                        <div className="mt-5 flex items-center
-                            gap-2.5 text-sm font-medium
-                            text-cyan-300">
-
-                            <span className="relative flex
-                                h-2.5 w-2.5 shrink-0">
-
-                                <span className="absolute inline-flex
-                                    h-full w-full rounded-full
-                                    bg-cyan-400 opacity-60
-                                    animate-ping
-                                    motion-reduce:animate-none"
-                                />
-
-                                <span className="relative inline-flex
-                                    rounded-full h-2.5 w-2.5
-                                    bg-cyan-400"
-                                />
-
-                            </span>
-
-                            Engineering a Better Tomorrow
-
-                        </div>
-
+                        <nav aria-label="OSICS social media" className="mt-3">
+                            <p className="mb-2 text-xs font-medium text-slate-300">Follow Us</p>
+                            <ul className="flex flex-wrap gap-2">
+                                {socialLinks.filter(({ url }) => url).map(({ name, icon: Icon, url }) => (
+                                    <li key={name}>
+                                        <a href={url} target="_blank" rel="noopener noreferrer"
+                                            aria-label={`Follow OSICS on ${name}`}
+                                            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/15 bg-white/5 text-slate-200 hover:bg-blue-600 hover:border-cyan-400 hover:text-white motion-safe:hover:-translate-y-0.5 transition-all duration-300 focus-visible:outline-2 focus-visible:outline-cyan-400">
+                                            <Icon />
+                                        </a>
+                                    </li>
+                                ))}
+                            </ul>
+                        </nav>
 
                     </div>
 
@@ -442,49 +405,16 @@ const Footer = () => {
                     </div>
 
                     {/* =============================
-                        COLUMN 3 - SERVICES
+                        COLUMN 3 - CONTACT
                     ============================= */}
 
-                    <div className="footer-column min-w-0">
-
-                        <FooterHeading>
-                            Our Sectors
-                        </FooterHeading>
-
-                        <nav aria-label="Footer sectors links">
-
-                            <ul className="space-y-1">
-
-                                {sectors.map((sectors) => (
-
-                                    <li key={sectors.path}>
-
-                                        <FooterLink
-                                            name={sectors.name}
-                                            path={sectors.path}
-                                        />
-
-                                    </li>
-
-                                ))}
-
-                            </ul>
-
-                        </nav>
-
-                    </div>
-
-                    {/* =============================
-                        COLUMN 4 - CONTACT
-                    ============================= */}
-
-                    <div className="footer-column min-w-0 col-span-2 xl:col-span-1">
+                    <div className="footer-column min-w-0 sm:col-span-2 lg:col-span-1">
 
                         <FooterHeading>
                             Contact Us
                         </FooterHeading>
 
-                        <div className="space-y-5">
+                        <div className="space-y-3">
 
                             {/* Corporate Office */}
 
@@ -493,7 +423,7 @@ const Footer = () => {
 
                                 <div className="shrink-0
                                     flex items-center justify-center
-                                    w-10 h-10 rounded-xl
+                                    w-8 h-8 rounded-lg
                                     bg-white/5 border border-white/10
                                     text-cyan-400
                                     group-hover:bg-blue-600
@@ -510,56 +440,9 @@ const Footer = () => {
                                     <h4 className="text-sm
                                         font-semibold text-white">
 
-                                        Corporate Headquarters
+                                        Gurugram, Haryana, India
 
                                     </h4>
-
-                                    <p className="mt-1 text-sm
-                                        leading-relaxed text-slate-300">
-
-                                        Gurugram, Haryana,
-                                        India
-
-                                    </p>
-
-                                </div>
-
-                            </div>
-
-                            {/* Company */}
-
-                            <div className="group flex
-                                items-start gap-3">
-
-                                <div className="shrink-0
-                                    flex items-center justify-center
-                                    w-10 h-10 rounded-xl
-                                    bg-white/5 border border-white/10
-                                    text-cyan-400
-                                    group-hover:bg-blue-600
-                                    group-hover:text-white
-                                    transition-all duration-300">
-
-                                    <Building2 size={19} />
-
-                                </div>
-
-                                <div className="min-w-0">
-
-                                    <h4 className="text-sm
-                                        font-semibold text-white">
-
-                                        OSICS Pvt. Ltd.
-
-                                    </h4>
-
-                                    <p className="mt-1 text-sm
-                                        leading-relaxed text-slate-300">
-
-                                        Infrastructure Engineering
-                                        & Consultancy Services
-
-                                    </p>
 
                                 </div>
 
@@ -568,9 +451,9 @@ const Footer = () => {
                         </div>
 
                         {/* Email and phone on the left, contact button on the right */}
-                        <div className="mt-6">
-                            <div className="flex flex-wrap items-center justify-start gap-x-10 gap-y-3">
-                                <address className="shrink-0 w-fit max-w-[250px] not-italic space-y-3">
+                        <div className="mt-3">
+                            <div className="flex flex-wrap items-center justify-start gap-x-4 gap-y-3">
+                                <address className="shrink-0 w-fit max-w-[250px] not-italic space-y-2">
                                     {/* Direct email and phone contact */}
 
                                     <a
@@ -664,35 +547,6 @@ const Footer = () => {
 
             </div>
 
-            {/* Centered social media row */}
-            <nav aria-label="OSICS social media" className="mx-auto max-w-[1440px] px-5 pb-8 sm:pb-10">
-                <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
-                    <span className="text-lg sm:text-base font-semibold text-slate-200">Follow Us</span>
-                    <ul className="flex flex-wrap items-center justify-center gap-2 sm:gap-3">
-                        {socialLinks.map(({ name, icon: Icon, url }) => {
-                            const classes = "inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-slate-200";
-                            return (
-                                <li key={name}>
-                                    {url ? (
-                                        <a href={url} target="_blank" rel="noopener noreferrer"
-                                            aria-label={`Follow OSICS on ${name}`}
-                                            className={`${classes} hover:bg-blue-600 hover:border-cyan-400 hover:text-white motion-safe:hover:-translate-y-1 transition-all duration-300 focus-visible:outline-2 focus-visible:outline-cyan-400`}>
-                                            <Icon />
-                                        </a>
-                                    ) : (
-                                        <span role="img" aria-label={`${name} profile not yet available`}
-                                            title={`${name} profile not yet available`}
-                                            className={`${classes} cursor-default hover:bg-blue-600 hover:border-cyan-400 hover:text-white motion-safe:hover:-translate-y-1 transition-all duration-300`}>
-                                            <Icon />
-                                        </span>
-                                    )}
-                                </li>
-                            );
-                        })}
-                    </ul>
-                </div>
-            </nav>
-
             {/* =====================================
                 GRADIENT DIVIDER
             ===================================== */}
@@ -712,9 +566,9 @@ const Footer = () => {
 
                 <div className="max-w-[1440px]
                     mx-auto px-5 sm:px-8 lg:px-16 2xl:px-24
-                    py-5 flex flex-col md:flex-row
+                    py-2.5 flex flex-col md:flex-row
                     items-center justify-between
-                    gap-4">
+                    gap-2">
 
                     {/* Copyright */}
 
@@ -740,8 +594,8 @@ const Footer = () => {
                         type="button"
                         onClick={scrollToTop}
                         className="group flex items-center
-                            gap-3 cursor-pointer
-                            text-sm font-medium
+                            gap-2 cursor-pointer
+                            text-xs font-medium
                             text-slate-300
                             hover:text-cyan-300
                             focus-visible:outline-2
@@ -753,7 +607,7 @@ const Footer = () => {
                         Back to Top
 
                         <span className="flex items-center
-                            justify-center w-10 h-10
+                            justify-center w-8 h-8
                             rounded-lg
                             border border-blue-400/30
                             bg-blue-500/10
@@ -765,7 +619,7 @@ const Footer = () => {
                             transition-all duration-300
                             motion-reduce:transform-none">
 
-                            <ArrowUp size={19} />
+                            <ArrowUp size={15} aria-hidden="true" />
 
                         </span>
 
