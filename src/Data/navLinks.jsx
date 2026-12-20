@@ -101,8 +101,5 @@ export const navLinks = [
     name: "Careers",
     path: "/careers",
   },
-  {
-    name: "Contact Us",
-    path: "/contact",
-  },
+  
 ];
