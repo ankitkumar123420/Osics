@@ -4,6 +4,7 @@ import ClientsSection from "../Components/Home/ClientsSection";
 import HeroSection from "../Components/Home/HeroSection";
 import ProjectsSection from "../Components/Home/ProjectsSection";
 import SectorsSection from "../Components/Home/SectorsSection";
+import WhyChooseUs from "../Components/Home/WhyChooseUs";
 
 const Home = () => {
   return (
@@ -14,6 +15,7 @@ const Home = () => {
       <SectorsSection/>
       <ClientsSection/>
       <ProjectsSection />
+      <WhyChooseUs />
     </div>
   );
 };

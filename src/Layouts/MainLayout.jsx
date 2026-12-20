@@ -1,8 +1,9 @@
 import { useEffect } from "react";
 import { Outlet, useLocation } from "react-router-dom";
 
+import ScrollToHash from "../Components/Common/ScrollToHash";
 import Navbar from "../Components/Common/Navbar";
-import Footer from "../Components/Common/Footer";
+import Footer from "../Components/Common/Footer"; 
 
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -40,6 +41,7 @@ const MainLayout = () => {
     return (
         <div className="flex min-h-screen flex-col">
 
+            <ScrollToHash />
             <Navbar />
 
             <main className="flex-1">

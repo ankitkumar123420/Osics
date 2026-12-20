@@ -91,7 +91,7 @@ const SectorsSection = () => {
       ref={sectionRef}
       id="sectors"
       aria-labelledby="sectors-heading"
-      className="relative overflow-hidden bg-[#f4f7fa] py-16 lg:py-24"
+      className="scroll-mt-24 relative overflow-hidden bg-[#f4f7fa] py-16 lg:py-24"
     >
       {/* Subtle Engineering Grid */}
       <div
@@ -148,28 +148,7 @@ const SectorsSection = () => {
             </p>
           </div>
 
-          {/* View All Sectors Button */}
-          <div className="sector-heading">
-            <Link
-              to="/sectors"
-              className="group relative inline-flex items-center gap-6 overflow-hidden border border-[#15334c] px-6 py-3.5 text-sm font-semibold text-[#15334c] transition-colors duration-300 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600"
-            >
-              <span
-                aria-hidden="true"
-                className="absolute inset-0 origin-left scale-x-0 bg-[#15334c] transition-transform duration-500 group-hover:scale-x-100 motion-reduce:transition-none"
-              />
-
-              <span className="relative z-10">
-                Explore All Sectors
-              </span>
-
-              <ArrowUpRight
-                size={19}
-                aria-hidden="true"
-                className="relative z-10 transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 motion-reduce:transition-none"
-              />
-            </Link>
-          </div>
+          
 
         </header>
 

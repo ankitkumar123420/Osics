@@ -76,13 +76,17 @@ export const navLinks = [
 },
   {
     name: "Sectors",
-    path: "/sectors",
+    path: "/#sectors",
     children: [
-      { name: "Highways", path: "/sectors/highways" },
-      { name: "Bridges", path: "/sectors/bridges" },
+      { name: "Highways", path: "/sectors/expressways-highways" },
+      { name: "Bridges", path: "/sectors/bridges-structures" },
+      { name: "Buildings", path: "/sectors/building-architecture" },
       { name: "Tunnels", path: "/sectors/tunnels" },
       { name: "Railways", path: "/sectors/railways" },
       { name: "Airports", path: "/sectors/airports" },
+      { name: "Water Resources", path: "/sectors/water-resources" },
+      { name:"Environment & Social Sciences", path: "/sectors/environment-social-sciences" },
+      { name: "Geotechnical Engineering" , path: "/sectors/geotechnical"}
     ],
   },
   {
