@@ -10,7 +10,7 @@ import {
 // ==========================================
 
 export const careersConfig = {
-    email: "hr@osics.in",
+    email: "info@osics.in",
     companyName: "OSICS",
 };
 
