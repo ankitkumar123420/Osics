@@ -1,9 +1,18 @@
-import React from 'react'
+import DashboardHeader from "../../Components/Admin/Dashboard/DashboardHeader";
+import DashboardStats from "../../Components/Admin/Dashboard/DashboardStats";
+import QuickActions from "../../Components/Admin/Dashboard/QuickActions";
+import RecentProjects from "../../Components/Admin/Dashboard/RecentProjects";
 
 const AdminDashboard = () => {
   return (
-    <div>AdminDashboard</div>
-  )
-}
+    <div className="space-y-6">
+      <DashboardHeader adminName="Admin" />
 
-export default AdminDashboard
+      <DashboardStats />
+      <QuickActions/>
+      <RecentProjects/>
+    </div>
+  );
+};
+
+export default AdminDashboard;

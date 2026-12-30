@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 
 import {
   Mail,
+  UserRound,
   LockKeyhole,
   Eye,
   EyeOff,
@@ -26,6 +27,7 @@ const AdminLogin = () => {
   const [forgotPassword, setForgotPassword] = useState(false);
 
   const [formData, setFormData] = useState({
+    name: "",
     email: "",
     password: "",
   });
@@ -363,11 +365,13 @@ const AdminLogin = () => {
 
             <h1
               id="admin-login-title"
-              className="text-2xl font-bold tracking-tight text-[#063D4E] sm:text-[26px]"
+              className="break-words text-2xl font-bold tracking-tight text-[#063D4E] sm:text-[26px]"
             >
               {forgotPassword
                 ? "Reset Password"
-                : "Welcome Back"}
+                : formData.name.trim()
+                  ? `Welcome Back, ${formData.name.trim().split(/\s+/)[0]}`
+                  : "Welcome Back"}
             </h1>
 
             <p className="mt-1 text-xs font-medium leading-relaxed text-[#244D59]">
@@ -394,6 +398,38 @@ const AdminLogin = () => {
             }
             className="form-content space-y-2"
           >
+            {/* Administrator name - login mode only */}
+            {!forgotPassword && (
+              <div className="login-item">
+                <label
+                  htmlFor="admin-name"
+                  className="mb-1 block text-sm font-semibold text-[#063D4E]"
+                >
+                  Full Name
+                </label>
+
+                <div className="group/input relative">
+                  <UserRound
+                    size={17}
+                    aria-hidden="true"
+                    className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-[#386773] transition-colors group-focus-within/input:text-[#087F9C]"
+                  />
+
+                  <input
+                    id="admin-name"
+                    type="text"
+                    name="name"
+                    value={formData.name}
+                    onChange={handleChange}
+                    autoComplete="name"
+                    placeholder="Enter your name"
+                    maxLength={80}
+                    className={`${inputClasses} pr-4`}
+                  />
+                </div>
+              </div>
+            )}
+
             {/* Email address */}
             <div className="login-item">
               <label
