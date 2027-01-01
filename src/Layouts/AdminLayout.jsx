@@ -1,10 +1,37 @@
 import { useEffect, useState } from "react";
-import { Outlet, useLocation } from "react-router-dom";
+
+import {
+  Outlet,
+  useLocation,
+  useOutletContext,
+} from "react-router-dom";
 
 import AdminSidebar from "../Components/Admin/Common/AdminSidebar";
 import AdminNavbar from "../Components/Admin/Common/AdminNavbar";
 
-const AdminLayout = () => {
+const AdminLayout = ({
+  admin: adminProp,
+  authLoading: authLoadingProp,
+  onLogout: onLogoutProp,
+}) => {
+  // Receive authentication details from the parent route or props
+  const parentSession = useOutletContext();
+
+  const admin =
+    adminProp !== undefined
+      ? adminProp
+      : parentSession?.admin ?? null;
+
+  const authLoading =
+    authLoadingProp ??
+    parentSession?.authLoading ??
+    false;
+
+  const onLogout =
+    onLogoutProp ??
+    parentSession?.onLogout;
+
+  // Sidebar states
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -13,7 +40,12 @@ const AdminLayout = () => {
   // Close mobile sidebar when navigating
   useEffect(() => {
     setMobileOpen(false);
-    window.scrollTo({ top: 0, behavior: "instant" });
+
+    window.scrollTo({
+      top: 0,
+      left: 0,
+      behavior: "instant",
+    });
   }, [pathname]);
 
   // Prevent admin pages from being indexed
@@ -22,14 +54,19 @@ const AdminLayout = () => {
 
     document.title = "Admin Panel | OSICS";
 
-    let robots = document.querySelector('meta[name="robots"]');
+    let robots = document.querySelector(
+      'meta[name="robots"]'
+    );
 
     const created = !robots;
-    const previousContent = robots?.getAttribute("content");
+
+    const previousContent =
+      robots?.getAttribute("content");
 
     if (!robots) {
       robots = document.createElement("meta");
       robots.name = "robots";
+
       document.head.appendChild(robots);
     }
 
@@ -41,7 +78,10 @@ const AdminLayout = () => {
       if (created) {
         robots.remove();
       } else if (previousContent !== null) {
-        robots.setAttribute("content", previousContent);
+        robots.setAttribute(
+          "content",
+          previousContent
+        );
       } else {
         robots.removeAttribute("content");
       }
@@ -52,7 +92,8 @@ const AdminLayout = () => {
   useEffect(() => {
     if (!mobileOpen) return;
 
-    const previousOverflow = document.body.style.overflow;
+    const previousOverflow =
+      document.body.style.overflow;
 
     document.body.style.overflow = "hidden";
 
@@ -68,26 +109,47 @@ const AdminLayout = () => {
       }
     };
 
-    window.addEventListener("keydown", handleEscape);
-    window.addEventListener("resize", handleResize);
+    window.addEventListener(
+      "keydown",
+      handleEscape
+    );
+
+    window.addEventListener(
+      "resize",
+      handleResize
+    );
 
     return () => {
-      document.body.style.overflow = previousOverflow;
+      document.body.style.overflow =
+        previousOverflow;
 
-      window.removeEventListener("keydown", handleEscape);
-      window.removeEventListener("resize", handleResize);
+      window.removeEventListener(
+        "keydown",
+        handleEscape
+      );
+
+      window.removeEventListener(
+        "resize",
+        handleResize
+      );
     };
   }, [mobileOpen]);
 
   return (
-    <div className="relative flex min-h-dvh w-full bg-[#F0F6F8]">
-
+    <div
+      className="
+        relative flex min-h-dvh
+        w-full bg-[#F0F6F8]
+      "
+    >
       {/* ADMIN SIDEBAR */}
       <AdminSidebar
         collapsed={collapsed}
         setCollapsed={setCollapsed}
         mobileOpen={mobileOpen}
         setMobileOpen={setMobileOpen}
+        admin={admin}
+        authLoading={authLoading}
       />
 
       {/* MAIN ADMIN WORKSPACE */}
@@ -98,6 +160,9 @@ const AdminLayout = () => {
           collapsed={collapsed}
           setCollapsed={setCollapsed}
           setMobileOpen={setMobileOpen}
+          admin={admin}
+          authLoading={authLoading}
+          onLogout={onLogout}
         />
 
         {/* DYNAMIC PAGE CONTENT */}
@@ -105,20 +170,33 @@ const AdminLayout = () => {
           id="admin-main-content"
           className="
             min-w-0 flex-1
-            p-4
-            sm:p-6
-            lg:p-8
+            p-4 sm:p-6 lg:p-8
           "
         >
           <div className="mx-auto w-full max-w-[1600px]">
-            <Outlet />
+
+            <Outlet
+              context={{
+                admin,
+                authLoading,
+                onLogout,
+              }}
+            />
+
           </div>
         </main>
 
         {/* ADMIN FOOTER */}
-        <footer className="border-t border-slate-200 bg-white/70 px-4 py-3 text-center sm:px-6">
+        <footer
+          className="
+            border-t border-slate-200
+            bg-white/70 px-4 py-3
+            text-center sm:px-6
+          "
+        >
           <p className="text-xs text-slate-500">
-            © {new Date().getFullYear()} OSICS. Administration Portal.
+            © {new Date().getFullYear()} OSICS.
+            Administration Portal.
           </p>
         </footer>
 

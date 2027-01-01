@@ -25,3 +25,7 @@ dist-ssr
 
 .vercel
 .env*
+/backend_ct/
+/.env
+/.env.*
+!/.env.example

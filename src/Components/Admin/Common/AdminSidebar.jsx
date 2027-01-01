@@ -1,8 +1,10 @@
 import { useRef } from "react";
 import { Link, NavLink } from "react-router-dom";
-
 import {
   LayoutDashboard,
+  UsersRound,
+  Mail,
+  ShieldCheck,
   FolderKanban,
   Award,
   ArrowUpRight,
@@ -34,6 +36,22 @@ const navigationItems = [
     path: "/admin/certifications",
     icon: Award,
   },
+  {
+    title: "Job Applications",
+    path: "/admin/applications",
+    icon: UsersRound,
+  },
+  {
+    title: "Contact Enquiries",
+    path: "/admin/enquiries",
+    icon: Mail,
+  },
+  {
+    title: "Manage Admins",
+    path: "/admin/manage-admins",
+    icon: ShieldCheck,
+    superAdminOnly: true,
+  },
 ];
 
 const AdminSidebar = ({
@@ -41,7 +59,19 @@ const AdminSidebar = ({
   setCollapsed,
   mobileOpen = false,
   setMobileOpen,
+  admin = null,
+  authLoading = false,
 }) => {
+  // Show administrator management only for an active super admin session.
+  const isSuperAdmin =
+    !authLoading &&
+    admin?.role === "super_admin" &&
+    admin?.is_active === true;
+
+  const visibleNavigationItems = navigationItems.filter(
+    (item) => !item.superAdminOnly || isSuperAdmin
+  );
+
   const sidebarRef = useRef(null);
   const fullLogoRef = useRef(null);
   const smallLogoRef = useRef(null);
@@ -155,6 +185,9 @@ const AdminSidebar = ({
     },
     {
       scope: sidebarRef,
+      // Rebuild the animation when the authorized menu changes.
+      dependencies: [isSuperAdmin],
+      revertOnUpdate: true,
     }
   );
 
@@ -360,7 +393,7 @@ const AdminSidebar = ({
           </p>
 
           <ul className="space-y-2">
-            {navigationItems.map(
+            {visibleNavigationItems.map(
               ({ title, path, icon: Icon }) => (
                 <li key={path}>
                   <NavLink

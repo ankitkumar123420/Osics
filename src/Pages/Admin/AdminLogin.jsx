@@ -377,7 +377,7 @@ const AdminLogin = () => {
             <p className="mt-1 text-xs font-medium leading-relaxed text-[#244D59]">
               {forgotPassword
                 ? "Enter your registered email address."
-                : "Sign in to manage your website content."}
+                : "Login to manage your website content."}
             </p>
 
             <div
@@ -599,7 +599,7 @@ const AdminLogin = () => {
                 <span>
                   {forgotPassword
                     ? "Send Reset Link"
-                    : "Sign In"}
+                    : "Log in"}
                 </span>
 
                 <ArrowRight

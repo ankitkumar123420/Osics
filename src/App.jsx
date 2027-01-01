@@ -23,6 +23,11 @@ import ManageProjects from "./Pages/Admin/ManageProjects";
 import AddProject from "./Pages/Admin/AddProject";
 import EditProject from "./Pages/Admin/EditProject";
 import ManageCertifications from "./Pages/Admin/ManageCertifications";
+import ManageApplications from "./Pages/Admin/ManageApplications";
+import ManageEnquiries from "./Pages/Admin/ManageEnquiries";
+import ManageAdmins from "./Pages/Admin/ManageAdmins";
+import SuperAdminRoute from "./Components/Admin/ManageAdmins/SuperAdminRoute";
+
 
 const App = () => {
   return (
@@ -65,6 +70,21 @@ const App = () => {
             path="certifications"
             element={<ManageCertifications />}
           />
+
+          <Route path="applications" element={<ManageApplications />} />
+          <Route
+            path="enquiries"
+            element={<ManageEnquiries />}
+          />
+          <Route
+            path="manage-admins"
+            element={
+              <SuperAdminRoute>
+                <ManageAdmins />
+              </SuperAdminRoute>
+            }
+          />
+          
         </Route>
 
 

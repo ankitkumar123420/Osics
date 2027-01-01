@@ -7,6 +7,8 @@ import {
   UserRound,
   ShieldCheck,
   LogOut,
+  Camera,
+  Trash2,
 } from "lucide-react";
 
 import gsap from "gsap";
@@ -25,6 +27,9 @@ const getPageTitle = (pathname) => {
     "/admin/projects": "Manage Projects",
     "/admin/projects/add": "Add Project",
     "/admin/certifications": "Manage Certifications",
+    "/admin/applications": "Job Applications",
+    "/admin/enquiries": "Contact Enquiries",
+    "/admin/manage-admins": "Manage Admins",
   };
 
   return titles[pathname] || "Admin Panel";
@@ -32,12 +37,79 @@ const getPageTitle = (pathname) => {
 
 const AdminNavbar = ({
   setMobileOpen,
-  admin,
+  admin = null,
+  authLoading = false,
   onLogout,
 }) => {
   const { pathname } = useLocation();
 
+  const isSuperAdmin =
+    !authLoading &&
+    admin?.role === "super_admin" &&
+    admin?.is_active === true;
+
+  const roleLabel = authLoading
+    ? "Verifying session"
+    : admin?.is_active === false
+      ? "Inactive Account"
+      : isSuperAdmin
+        ? "Super Admin"
+        : admin?.role === "admin" && admin?.is_active === true
+          ? "Administrator"
+          : "Admin Portal";
+
   const [profileOpen, setProfileOpen] = useState(false);
+
+  const fileInputRef = useRef(null);
+  const [photoError, setPhotoError] = useState("");
+  const [localPhoto, setLocalPhoto] = useState(null);
+  const [preview, setPreview] = useState("");
+  const [failedPhoto, setFailedPhoto] = useState("");
+  const accountKey = admin?.id ?? admin?.email ?? "preview";
+  const photoFile = localPhoto?.accountKey === accountKey ? localPhoto.file : null;
+  const photo = localPhoto?.accountKey === accountKey
+    ? (photoFile ? preview : "")
+    : (admin?.profilePicture || "");
+  const showPhoto = Boolean(photo && photo !== failedPhoto);
+
+  useEffect(() => {
+    if (!photoFile) {
+      setPreview("");
+      return;
+    }
+    const url = URL.createObjectURL(photoFile);
+    setPreview(url);
+    return () => URL.revokeObjectURL(url);
+  }, [photoFile]);
+
+  useEffect(() => {
+    setLocalPhoto(null);
+    setPhotoError("");
+    setFailedPhoto("");
+  }, [accountKey]);
+
+  const handlePhotoChange = (event) => {
+    const file = event.target.files?.[0];
+    event.target.value = "";
+    if (!file) return;
+    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+      setPhotoError("Choose a JPG, PNG or WebP image.");
+      return;
+    }
+    if (!file.size || file.size > 2 * 1024 * 1024) {
+      setPhotoError("Choose a non-empty image up to 2 MB.");
+      return;
+    }
+    setPhotoError("");
+    setFailedPhoto("");
+    setLocalPhoto({ accountKey, file });
+  };
+
+  const removePhoto = () => {
+    setLocalPhoto({ accountKey, file: null });
+    setPhotoError("");
+    setFailedPhoto("");
+  };
 
   const profileRef = useRef(null);
   const profileButtonRef = useRef(null);
@@ -236,7 +308,7 @@ const AdminNavbar = ({
               className="
                 flex h-10 w-10 shrink-0
                 items-center justify-center
-                rounded-full
+                rounded-full overflow-hidden
                 bg-linear-to-br
                 from-[#087F9C] to-[#07566B]
                 text-white
@@ -245,11 +317,16 @@ const AdminNavbar = ({
                 group-hover:shadow-md
               "
             >
-              <UserRound
+              {showPhoto ? (
+                <img src={photo} alt="" className="h-full w-full object-cover"
+                  onError={() => { setFailedPhoto(photo); setPhotoError("Unable to display this image."); }} />
+              ) : (
+                <UserRound
                 size={20}
                 strokeWidth={1.8}
                 aria-hidden="true"
               />
+              )}
             </div>
 
             {/* ADMIN DETAILS */}
@@ -258,8 +335,12 @@ const AdminNavbar = ({
                 {admin?.name || "Admin"}
               </p>
 
-              <p className="text-[11px] text-slate-500">
-                Administrator
+              <p
+                className={`text-[11px] ${isSuperAdmin
+                  ? "font-semibold text-amber-700"
+                  : "text-slate-500"}`}
+              >
+                {roleLabel}
               </p>
             </div>
 
@@ -274,6 +355,9 @@ const AdminNavbar = ({
               `}
             />
           </button>
+
+          <input ref={fileInputRef} type="file" accept="image/jpeg,image/png,image/webp"
+            onChange={handlePhotoChange} className="hidden" aria-label="Choose profile picture" />
 
           {/* PROFILE DROPDOWN */}
           {profileOpen && (
@@ -304,15 +388,20 @@ const AdminNavbar = ({
                     className="
                       flex h-11 w-11 shrink-0
                       items-center justify-center
-                      rounded-full
+                      rounded-full overflow-hidden
                       bg-[#087F9C]/10
                       text-[#07566B]
                     "
                   >
-                    <UserRound
+                    {showPhoto ? (
+                <img src={photo} alt="" className="h-full w-full object-cover"
+                  onError={() => { setFailedPhoto(photo); setPhotoError("Unable to display this image."); }} />
+              ) : (
+                <UserRound
                       size={22}
                       aria-hidden="true"
                     />
+              )}
                   </div>
 
                   <div className="min-w-0">
@@ -326,24 +415,52 @@ const AdminNavbar = ({
                   </div>
                 </div>
 
-                {/* ADMIN BADGE */}
-                <div
-                  className="
-                    mt-3 inline-flex items-center
-                    gap-1.5 rounded-full
-                    bg-[#087F9C]/10
-                    px-2.5 py-1
-                    text-[10px] font-semibold
-                    text-[#07566B]
-                  "
-                >
-                  <ShieldCheck
-                    size={13}
-                    aria-hidden="true"
-                  />
+                {/* ROLE AND COMPACT PHOTO ACTIONS */}
+                <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
+                  <div
+                    className={`
+                      inline-flex items-center
+                      gap-1.5 rounded-full
+                      px-2.5 py-1
+                      text-[10px] font-semibold
+                      ${isSuperAdmin
+                        ? "bg-amber-100 text-amber-800"
+                        : "bg-[#087F9C]/10 text-[#07566B]"}
+                    `}
+                  >
+                    <ShieldCheck
+                      size={13}
+                      aria-hidden="true"
+                    />
 
-                  Administrator
+                    {roleLabel}
+                  </div>
+                  <div className="flex shrink-0 items-center gap-1">
+                    <button
+                      type="button"
+                      onClick={() => fileInputRef.current?.click()}
+                      title={photo ? "Change profile picture" : "Add profile picture"}
+                      aria-label={photo ? "Change profile picture" : "Add profile picture"}
+                      className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg text-[#07566B] transition-colors hover:bg-[#087F9C]/10 focus-visible:outline-2 focus-visible:outline-[#087F9C]"
+                    >
+                      <Camera size={17} aria-hidden="true" />
+                    </button>
+                    {photo && (
+                      <button
+                        type="button"
+                        onClick={removePhoto}
+                        title="Remove profile picture"
+                        aria-label="Remove profile picture"
+                        className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg text-red-600 transition-colors hover:bg-red-50 focus-visible:outline-2 focus-visible:outline-red-500"
+                      >
+                        <Trash2 size={16} aria-hidden="true" />
+                      </button>
+                    )}
+                  </div>
                 </div>
+                {photoError && (
+                  <p role="alert" className="mt-2 text-xs text-red-600">{photoError}</p>
+                )}
               </div>
 
               {/* LOGOUT */}
@@ -353,6 +470,8 @@ const AdminNavbar = ({
                   disabled={!onLogout}
                   onClick={() => {
                     setProfileOpen(false);
+                    setLocalPhoto(null);
+                    setPhotoError("");
                     onLogout?.();
                   }}
                   className="

@@ -63,6 +63,7 @@ const DashboardStats = ({ stats = {}, loading = false }) => {
       icon: UsersRound,
       description: "Applications received",
       color: "purple",
+      to: "/admin/applications",
     },
     {
       id: "enquiries",
@@ -71,6 +72,7 @@ const DashboardStats = ({ stats = {}, loading = false }) => {
       icon: Mail,
       description: "Business and general enquiries",
       color: "orange",
+      to: "/admin/enquiries",
     },
   ];
 
