@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Outlet } from "react-router-dom";
 import MainLayout from "./Layouts/MainLayout";
 import Home from "./Pages/Home";
 import About from "./Pages/About";
@@ -13,10 +13,14 @@ import Services from "./Pages/Services";
 import Awards from "./Pages/Awards";
 import Careers from "./Pages/Careers";
 import Contact from "./Pages/Contact";
-// Admin Layout
-import AdminLayout from "./Layouts/AdminLayout";
 
-// Admin Pages
+// Admin layout and authentication
+import AdminLayout from "./Layouts/AdminLayout";
+import { AuthProvider } from "./Context/AuthContext";
+import ProtectedAdminRoute from "./Components/Admin/Common/ProtectedAdminRoute";
+import SuperAdminRoute from "./Components/Admin/ManageAdmins/SuperAdminRoute";
+
+// Admin pages
 import AdminLogin from "./Pages/Admin/AdminLogin";
 import AdminDashboard from "./Pages/Admin/AdminDashboard";
 import ManageProjects from "./Pages/Admin/ManageProjects";
@@ -26,15 +30,18 @@ import ManageCertifications from "./Pages/Admin/ManageCertifications";
 import ManageApplications from "./Pages/Admin/ManageApplications";
 import ManageEnquiries from "./Pages/Admin/ManageEnquiries";
 import ManageAdmins from "./Pages/Admin/ManageAdmins";
-import SuperAdminRoute from "./Components/Admin/ManageAdmins/SuperAdminRoute";
-
+import {
+  fetchAdmins,
+  createAdmin,
+  updateAdminStatus,
+} from "./API/adminApi";
 
 const App = () => {
   return (
     <BrowserRouter>
       <Routes>
+        {/* Public website */}
         <Route element={<MainLayout />}>
-
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
           <Route path="/company-profile" element={<CompanyProfile />} />
@@ -51,43 +58,58 @@ const App = () => {
           <Route path="/contact" element={<Contact />} />
         </Route>
 
-        {/* Admin Login */}
-        <Route path="/admin/login" element={<AdminLogin />} />
+        {/* Authentication state is shared across all admin routes. */}
+        <Route
+          element={
+            <AuthProvider>
+              <Outlet />
+            </AuthProvider>
+          }
+        >
+          {/* Login is accessible without an authenticated session. */}
+          <Route path="/admin/login" element={<AdminLogin />} />
 
-        {/* Admin Panel */}
-        <Route path="/admin" element={<AdminLayout />}>
-          <Route index element={<AdminDashboard />} />
+          {/* All dashboard routes require a verified administrator. */}
+          <Route element={<ProtectedAdminRoute />}>
+            <Route path="/admin" element={<AdminLayout />}>
+              <Route index element={<AdminDashboard />} />
+              <Route path="dashboard" element={<AdminDashboard />} />
 
-          <Route path="dashboard" element={<AdminDashboard />} />
+              <Route path="projects" element={<ManageProjects />} />
+              <Route path="projects/add" element={<AddProject />} />
+              <Route path="projects/edit/:id" element={<EditProject />} />
 
-          <Route path="projects" element={<ManageProjects />} />
+              <Route
+                path="certifications"
+                element={<ManageCertifications />}
+              />
 
-          <Route path="projects/add" element={<AddProject />} />
+              <Route
+                path="applications"
+                element={<ManageApplications />}
+              />
 
-          <Route path="projects/edit/:id" element={<EditProject />} />
+              <Route
+                path="enquiries"
+                element={<ManageEnquiries />}
+              />
 
-          <Route
-            path="certifications"
-            element={<ManageCertifications />}
-          />
-
-          <Route path="applications" element={<ManageApplications />} />
-          <Route
-            path="enquiries"
-            element={<ManageEnquiries />}
-          />
-          <Route
-            path="manage-admins"
-            element={
-              <SuperAdminRoute>
-                <ManageAdmins />
-              </SuperAdminRoute>
-            }
-          />
-          
+              {/* Only an active super admin may access this page. */}
+              <Route
+                path="manage-admins"
+                element={
+                  <SuperAdminRoute>
+                    <ManageAdmins
+                      fetchAdmins={fetchAdmins}
+                      createAdmin={createAdmin}
+                      updateAdminStatus={updateAdminStatus}
+                    />
+                  </SuperAdminRoute>
+                }
+              />
+            </Route>
+          </Route>
         </Route>
-
-
       </Routes>
     </BrowserRouter>
   );

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, Navigate } from "react-router-dom";
 
 import {
   Mail,
@@ -10,10 +10,13 @@ import {
   ArrowRight,
   ArrowLeft,
   ShieldCheck,
+  LoaderCircle,
 } from "lucide-react";
 
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
+
+import { useAuth } from "../../Context/AuthContext";
 
 import loginBackground from "../../assets/Admin/admin-login-bg3.jpg";
 import osicsLogo from "../../assets/Admin/onlylogo2.png";
@@ -22,6 +25,18 @@ gsap.registerPlugin(useGSAP);
 
 const AdminLogin = () => {
   const containerRef = useRef(null);
+  const submittingRef = useRef(false);
+
+  const {
+    login,
+    authLoading,
+    authError,
+    isAuthenticated,
+  } = useAuth();
+
+  const [submitting, setSubmitting] = useState(false);
+
+  const busy = authLoading || submitting;
 
   const [showPassword, setShowPassword] = useState(false);
   const [forgotPassword, setForgotPassword] = useState(false);
@@ -69,6 +84,8 @@ const AdminLogin = () => {
   // GSAP entrance animations
   useGSAP(
     () => {
+      if (!containerRef.current) return;
+
       const mm = gsap.matchMedia();
 
       mm.add(
@@ -154,6 +171,8 @@ const AdminLogin = () => {
   // Animate switching between login and password recovery
   useGSAP(
     () => {
+      if (!containerRef.current) return;
+
       const mm = gsap.matchMedia();
 
       mm.add(
@@ -189,21 +208,57 @@ const AdminLogin = () => {
     setError("");
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
-    // Backend authentication will be connected later.
-    setError("Authentication service is not connected yet.");
+    if (submittingRef.current || authLoading) return;
+
+    const email = formData.email.trim();
+    const password = formData.password;
+
+    if (!email || !password) {
+      setError("Please enter your email address and password.");
+      return;
+    }
+
+    submittingRef.current = true;
+    setSubmitting(true);
+    setError("");
+
+    try {
+      // The name field is optional display text. Authenticate with
+      // exactly the email and password required by AdminLogin.
+      await login({ email, password });
+
+      setFormData((previous) => ({
+        ...previous,
+        password: "",
+      }));
+
+      // The session check below redirects on successful login.
+    } catch (err) {
+      setError(
+        err?.message ||
+          "Unable to log in. Please try again."
+      );
+    } finally {
+      submittingRef.current = false;
+      setSubmitting(false);
+    }
   };
 
   const handleForgotPassword = (e) => {
     e.preventDefault();
 
-    // Password recovery API will be connected later.
-    setError("Password recovery service is not connected yet.");
+    if (busy) return;
+
+    // No password recovery endpoint is available yet.
+    setError("Password recovery is currently unavailable. Please contact an administrator.");
   };
 
   const switchForm = (value) => {
+    if (busy) return;
+
     setForgotPassword(value);
     setError("");
     setShowPassword(false);
@@ -228,8 +283,16 @@ const AdminLogin = () => {
     focus:border-[#087F9C]
     focus:bg-white/80
     focus:ring-4 focus:ring-[#087F9C]/15
+    disabled:cursor-not-allowed disabled:opacity-60
     sm:text-sm
   `;
+
+  // An existing or newly verified session must go to the dashboard.
+  if (isAuthenticated && !authLoading) {
+    return <Navigate to="/admin/dashboard" replace />;
+  }
+
+  const displayError = error || (!authLoading ? authError : "");
 
   return (
     <main
@@ -397,6 +460,7 @@ const AdminLogin = () => {
                 : handleSubmit
             }
             className="form-content space-y-2"
+            aria-busy={busy}
           >
             {/* Administrator name - login mode only */}
             {!forgotPassword && (
@@ -405,7 +469,7 @@ const AdminLogin = () => {
                   htmlFor="admin-name"
                   className="mb-1 block text-sm font-semibold text-[#063D4E]"
                 >
-                  Full Name
+                  Full Name <span className="text-[10px] font-normal">(optional)</span>
                 </label>
 
                 <div className="group/input relative">
@@ -417,6 +481,7 @@ const AdminLogin = () => {
 
                   <input
                     id="admin-name"
+                    disabled={busy}
                     type="text"
                     name="name"
                     value={formData.name}
@@ -448,6 +513,7 @@ const AdminLogin = () => {
 
                 <input
                   id="admin-email"
+                  disabled={busy}
                   type="email"
                   name="email"
                   value={formData.email}
@@ -475,6 +541,7 @@ const AdminLogin = () => {
                   <button
                     type="button"
                     onClick={() => switchForm(true)}
+                    disabled={busy}
                     className="
                       cursor-pointer rounded
                       text-xs font-semibold text-[#07566B]
@@ -498,6 +565,7 @@ const AdminLogin = () => {
 
                   <input
                     id="admin-password"
+                    disabled={busy}
                     name="password"
                     type={showPassword ? "text" : "password"}
                     value={formData.password}
@@ -514,6 +582,7 @@ const AdminLogin = () => {
                     onClick={() =>
                       setShowPassword((prev) => !prev)
                     }
+                    disabled={busy}
                     aria-label={
                       showPassword
                         ? "Hide password"
@@ -541,12 +610,12 @@ const AdminLogin = () => {
             )}
 
             {/* Error message */}
-            {error && (
+            {displayError && (
               <p
                 role="alert"
                 className="rounded-lg border border-red-200 bg-red-50/90 p-2.5 text-xs text-red-700"
               >
-                {error}
+                {displayError}
               </p>
             )}
 
@@ -557,6 +626,7 @@ const AdminLogin = () => {
             <div className="login-item pt-1">
               <button
                 type="submit"
+                disabled={busy}
                 className="
                   group/btn relative isolate
                   flex w-full cursor-pointer
@@ -574,6 +644,9 @@ const AdminLogin = () => {
                   hover:shadow-[0_8px_30px_rgba(8,127,156,0.45)]
                   motion-safe:hover:-translate-y-0.5
                   motion-safe:active:scale-[0.98]
+                  disabled:cursor-not-allowed
+                  disabled:opacity-65
+                  disabled:translate-y-0
                   focus-visible:outline-2
                   focus-visible:outline-offset-4
                   focus-visible:outline-[#07566B]
@@ -591,22 +664,33 @@ const AdminLogin = () => {
                   className="pointer-events-none absolute inset-y-0 -left-full -z-10 w-1/2 -skew-x-25 bg-linear-to-r from-transparent via-white/45 to-transparent transition-all duration-700 group-hover/btn:left-[150%] motion-reduce:hidden"
                 />
 
-                <ShieldCheck
-                  size={17}
-                  aria-hidden="true"
-                />
+                {busy ? (
+                  <LoaderCircle
+                    size={17}
+                    aria-hidden="true"
+                    className="motion-safe:animate-spin"
+                  />
+                ) : (
+                  <ShieldCheck size={17} aria-hidden="true" />
+                )}
 
-                <span>
-                  {forgotPassword
-                    ? "Send Reset Link"
-                    : "Log in"}
+                <span aria-live="polite">
+                  {submitting
+                    ? "Logging in..."
+                    : authLoading
+                      ? "Checking session..."
+                      : forgotPassword
+                        ? "Send Reset Link"
+                        : "Log in"}
                 </span>
 
-                <ArrowRight
-                  size={17}
-                  aria-hidden="true"
-                  className="absolute right-3 transition-transform duration-300 group-hover/btn:translate-x-1 motion-reduce:transform-none"
-                />
+                {!busy && (
+                  <ArrowRight
+                    size={17}
+                    aria-hidden="true"
+                    className="absolute right-3 transition-transform duration-300 group-hover/btn:translate-x-1 motion-reduce:transform-none"
+                  />
+                )}
               </button>
             </div>
           </form>
@@ -620,6 +704,7 @@ const AdminLogin = () => {
               <button
                 type="button"
                 onClick={() => switchForm(false)}
+                disabled={busy}
                 className="group inline-flex cursor-pointer items-center gap-1.5 rounded text-xs font-semibold text-[#07566B] hover:text-[#087F9C] focus-visible:outline-2 focus-visible:outline-[#07566B]"
               >
                 <ArrowLeft

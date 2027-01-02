@@ -36,6 +36,7 @@ const ManageAdmins = ({
   const pageRef = useRef(null);
   const notificationRef = useRef(null);
   const requestRef = useRef(0);
+  const controllerRef = useRef(null);
 
   // Administrator data
   const [admins, setAdmins] = useState([]);
@@ -57,6 +58,7 @@ const ManageAdmins = ({
   // Fetch administrator records
   const loadAdmins = useCallback(async () => {
     const requestId = ++requestRef.current;
+    controllerRef.current?.abort();
 
     if (!fetchAdmins) {
       setLoading(false);
@@ -66,18 +68,17 @@ const ManageAdmins = ({
       return;
     }
 
+    const controller = new AbortController();
+    controllerRef.current = controller;
+
     setLoading(true);
     setError("");
 
     try {
-      /*
-        Backend integration
-
-        fetchAdmins() should return an array
-        containing all administrator accounts.
-      */
-
-      const data = await fetchAdmins();
+      // Fetch real administrator accounts, canceling stale requests.
+      const data = await fetchAdmins({
+        signal: controller.signal,
+      });
 
       if (requestId !== requestRef.current) return;
 
@@ -88,7 +89,10 @@ const ManageAdmins = ({
       setAdmins(data);
       setHasLoaded(true);
     } catch (err) {
-      if (requestId !== requestRef.current) return;
+      if (
+        controller.signal.aborted ||
+        requestId !== requestRef.current
+      ) return;
 
       setError(
         err?.message ||
@@ -96,6 +100,7 @@ const ManageAdmins = ({
       );
     } finally {
       if (requestId === requestRef.current) {
+        controllerRef.current = null;
         setLoading(false);
       }
     }
@@ -107,6 +112,8 @@ const ManageAdmins = ({
 
     return () => {
       requestRef.current += 1;
+      controllerRef.current?.abort();
+      controllerRef.current = null;
     };
   }, [loadAdmins]);
 
@@ -140,7 +147,7 @@ const ManageAdmins = ({
 
   // Open create admin modal
   const handleOpenCreate = () => {
-    if (loading || !createAdmin) return;
+    if (loading || error || !hasLoaded || !createAdmin) return;
 
     setSelectedAdmin(null);
     setActiveModal("create");
@@ -150,6 +157,8 @@ const ManageAdmins = ({
   const handleOpenStatus = (admin) => {
     if (
       loading ||
+      error ||
+      !hasLoaded ||
       !updateAdminStatus ||
       admin?.role !== "admin" ||
       typeof admin?.is_active !== "boolean"
@@ -362,7 +371,7 @@ const ManageAdmins = ({
       <AdminManagementHeader
         loading={loading}
         onCreate={
-          createAdmin && hasLoaded
+          createAdmin && hasLoaded && !loading && !error
             ? handleOpenCreate
             : undefined
         }
@@ -466,7 +475,7 @@ const ManageAdmins = ({
           admins={admins}
           loading={loading}
           onStatusChange={
-            updateAdminStatus && !loading
+            updateAdminStatus && hasLoaded && !loading && !error
               ? handleOpenStatus
               : undefined
           }

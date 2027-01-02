@@ -203,6 +203,8 @@ export const AdminDialog = ({
   );
 };
 
+const MIN_PASSWORD_LENGTH = 15;
+
 const initialForm = {
   name: "",
   email: "",
@@ -284,9 +286,9 @@ const CreateAdminForm = ({
       nextErrors.email = "Please enter a valid email address.";
     }
 
-    if (form.password.length < 8) {
+    if ([...form.password].length < MIN_PASSWORD_LENGTH) {
       nextErrors.password =
-        "Password must contain at least 8 characters.";
+        `Password must contain at least ${MIN_PASSWORD_LENGTH} characters.`;
     }
 
     setErrors(nextErrors);
@@ -321,10 +323,26 @@ const CreateAdminForm = ({
 
       onClose?.();
     } catch (error) {
-      setSubmitError(
-        error?.message ||
-          "Unable to create administrator. Please try again."
-      );
+      // Map sanitized API validation errors to their form fields.
+      const fieldErrors = {};
+
+      for (const field of ["name", "email", "password"]) {
+        const message = error?.fieldErrors?.[field];
+
+        if (typeof message === "string" && message) {
+          fieldErrors[field] = message;
+        }
+      }
+
+      if (Object.keys(fieldErrors).length > 0) {
+        setErrors(fieldErrors);
+        setSubmitError("Please correct the highlighted fields.");
+      } else {
+        setSubmitError(
+          error?.message ||
+            "Unable to create administrator. Please try again."
+        );
+      }
     } finally {
       submittingRef.current = false;
       setSaving(false);
@@ -467,7 +485,7 @@ const CreateAdminForm = ({
                 onChange={handleChange}
                 autoComplete="new-password"
                 placeholder="Create a password"
-                minLength={8}
+                minLength={MIN_PASSWORD_LENGTH}
                 required
                 disabled={saving}
                 aria-invalid={Boolean(errors.password)}
@@ -513,6 +531,7 @@ const CreateAdminForm = ({
 
             <p
               id="admin-password-hint"
+              aria-live="polite"
               className={`
                 mt-1.5 text-xs
                 ${
@@ -523,7 +542,7 @@ const CreateAdminForm = ({
               `}
             >
               {errors.password ||
-                "Use at least 8 characters and a unique password."}
+                `Use at least ${MIN_PASSWORD_LENGTH} characters and a unique password.`}
             </p>
           </div>
 
